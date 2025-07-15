@@ -1,0 +1,24 @@
+fastapi==0.110.2
+uvicorn[standard]==0.29.0
+pydantic==2.7.1
+python-multipart==0.0.9
+numpy==1.26.4
+opencv-python==4.9.0.80
+insightface==0.7.3
+onnxruntime-openvino==1.18.0
+ultralytics==8.1.37
+requests==2.31.0
+starlette==0.37.2
+httpx==0.27.0
+
+# For license plate recognition
+# (collections, csv, re, os, datetime are standard library)
+
+# If you use OpenVINO directly (optional, for advanced use)
+openvino==2023.3.0
+
+# If you use asyncio, threading, queue (standard library, no need to install)
+
+# For development and debugging (optional)
+# ipython
+# pytest

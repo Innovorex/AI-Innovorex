@@ -1,0 +1,12 @@
+name: frontend
+environment:
+  sdk: '^3.8.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.1
+  # ... any other dependencies
+
+flutter:
+  uses-material-design: true
