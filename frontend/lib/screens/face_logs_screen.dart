@@ -52,7 +52,7 @@ class _FaceLogsScreenState extends State<FaceLogsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Face Logs')),
+      appBar: AppBar(title: Text('Face Logs with Intrusion Detection')),
       body: Column(
         children: [
           if (loading) LinearProgressIndicator(),

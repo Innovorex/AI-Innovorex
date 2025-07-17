@@ -4,7 +4,9 @@ source intro/bin/activate
 uvicorn main:app --host 0.0.0.0 --port 7071
 #Frontend port activation
 flutter run -d web-server --web-port=9001
-
+#To kill the port
+sudo lsof -i :6966
+sudo kill -9 12345
 
 CAMERA_PATHS = [
             0,
@@ -15,3 +17,9 @@ CAMERA_PATHS = [
             'rtsp://admin:Cctv@007@192.168.29.248:554/cam/realmonitor?channel=5&subtype=0',
             'rtsp://admin:Cctv@007@192.168.29.248:554/cam/realmonitor?channel=6&subtype=0'
         ]
+
+## Postgres SQL Commands ##
+sudo -i -u postgres psql
+\l -- databases
+\du -- user list
+\c database name --- to go into that database

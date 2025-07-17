@@ -16,7 +16,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   bool _live = false;
   List detections = [];
   bool _loading = false;
-  int cameraId = 0; // 0 = Webcam, >0 = RTSP
+  int cameraId = 1; // 0 = Webcam, >0 = RTSP
   int videoWidth = 640, videoHeight = 480;
 
   final List<Map<String, dynamic>> cameras = [
@@ -27,13 +27,12 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     {"label": "RTSP Camera 4", "id": 4},
     {"label": "RTSP Camera 5", "id": 5},
     {"label": "RTSP Camera 6", "id": 6},
-    // Add more as needed
   ];
 
   @override
   void initState() {
     super.initState();
-    _initCamera();
+    // Don't auto-init webcam until needed
   }
 
   void _initCamera() async {
@@ -62,15 +61,15 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   }
 
   void _onCameraChanged(int? val) {
-  if (val == null) return;
-  setState(() {
-    cameraId = val;
-    _live = false;
-    _timer?.cancel();
-    _initCamera();
-    detections = [];
-  });
-}
+    if (val == null) return;
+    setState(() {
+      cameraId = val;
+      _live = false;
+      _timer?.cancel();
+      _initCamera();
+      detections = [];
+    });
+  }
 
   void _startLiveDetection() {
     if (_live || (cameraId == 0 && _videoElement == null)) return;
@@ -87,12 +86,14 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
   Future<void> _captureAndSend() async {
     if (cameraId == 0 && _videoElement == null) return;
+    if (!mounted) return;
     setState(() => _loading = true);
 
     try {
       String? base64Image;
       if (cameraId == 0) {
         if (_videoElement!.videoWidth == 0 || _videoElement!.videoHeight == 0) {
+          if (!mounted) return;
           setState(() => _loading = false);
           return;
         }
@@ -105,7 +106,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
         base64Image = canvas.toDataUrl('image/jpeg');
       }
 
-      final url = Uri.parse('http://207.180.240.202:6966/Face_Recognition_From_Image');
+      final url = Uri.parse('http://207.180.240.202:6966/Face_Recognition_Detect'); // <--- No intrusion endpoint
       final payload = cameraId == 0
           ? jsonEncode({'image': base64Image, 'camera_id': cameraId})
           : jsonEncode({'camera_id': cameraId}); // For RTSP, no image
@@ -118,8 +119,9 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
 
       if (response.statusCode == 200) {
         final jsonResponse = jsonDecode(response.body);
+        if (!mounted) return;
         setState(() {
-          detections = jsonResponse["detections"];
+          detections = jsonResponse["faces"] ?? [];
         });
       } else {
         print("Server error: ${response.body}");
@@ -127,12 +129,14 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     } catch (e) {
       print("Capture/send error: $e");
     }
+    if (!mounted) return;
     setState(() => _loading = false);
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _videoElement = null;
     super.dispose();
   }
 
@@ -201,6 +205,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
   }
 }
 
+// --- DetectionPainter class ---
 class DetectionPainter extends CustomPainter {
   final List detections;
   DetectionPainter(this.detections);
@@ -213,8 +218,8 @@ class DetectionPainter extends CustomPainter {
 
     for (var det in detections) {
       final box = det['box'];
-      final hasAccess = det['has_access'] ?? false;
-      paintBox.color = hasAccess ? Colors.green : Colors.red;
+      final name = det['name'] ?? 'Unknown';
+      paintBox.color = (name != 'Unknown') ? Colors.green : Colors.red;
 
       // Draw rectangle
       final rect = Rect.fromLTRB(
@@ -227,10 +232,12 @@ class DetectionPainter extends CustomPainter {
 
       // Draw label background
       final textSpan = TextSpan(
-        text: det['name'] != null
-            ? "${det['name']}${hasAccess ? '' : ' (No Access)'}"
-            : '',
-        style: TextStyle(color: Colors.white, fontSize: 16, backgroundColor: paintBox.color),
+        text: name,
+        style: TextStyle(
+          color: Colors.white,
+          fontSize: 16,
+          backgroundColor: paintBox.color,
+        ),
       );
       final textPainter = TextPainter(
         text: textSpan,

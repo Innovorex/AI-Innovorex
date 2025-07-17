@@ -7,7 +7,8 @@ import time
 # from FastAPI import FastAPI, APIRouter
 # from imutils.video import VideoStream
 from services.face_model import load_model
-from api.user_data import load_users, save_users
+from api.user_data import load_users_from_db
+from api.database import insert_user_pg
 
 os.makedirs("static/known_faces", exist_ok=True)
 
@@ -81,7 +82,7 @@ def register_user(name, num_images=5, camera_index=0,show_gui=True):
     if show_gui:
         cv2.destroyAllWindows()
 
-    if embeddings:
-        temp_users[name] = embeddings
-        save_users(temp_users)
-        print(f"✅ {name} registered with {captured} images.")
+    if embeddings and len(embeddings) == 5:
+        image_paths = [f"static/known_faces/{name}_{i}.jpg" for i in range(5)]
+        insert_user_pg(name, user_id, image_paths, embeddings)
+        print(f"✅ {name} registered in PostgreSQL with 5 images.")

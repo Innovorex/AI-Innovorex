@@ -90,6 +90,7 @@ class _LpDetectionScreenState extends State<LpDetectionScreen> {
 
       if (response.statusCode == 200) {
         final jsonResponse = jsonDecode(response.body);
+        print("Backend response: $jsonResponse"); // Debug print!
         setState(() {
           plates = jsonResponse["plates"];
         });
@@ -165,11 +166,16 @@ class PlateDetectionPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final paintBox = Paint()
       ..strokeWidth = 3
-      ..style = PaintingStyle.stroke
-      ..color = Colors.blue;
+      ..style = PaintingStyle.stroke;
     for (var plate in plates) {
       final box = plate['bounding_box'];
       final number = plate['plate_number'] ?? '';
+      // Debug print
+      print("Drawing box: $box, plate: '$number'");
+
+      // Use blue for detected plates, red if no plate
+      paintBox.color = (number != null && number.toString().trim().isNotEmpty)
+        ? Colors.blue : Colors.red;
 
       final rect = Rect.fromLTRB(
         (box[0] as int).toDouble(),
@@ -179,10 +185,10 @@ class PlateDetectionPainter extends CustomPainter {
       );
       canvas.drawRect(rect, paintBox);
 
-      // Draw plate number
+      // Draw plate number or "No Plate"
       final textSpan = TextSpan(
-        text: number,
-        style: TextStyle(color: Colors.blue, fontSize: 18, backgroundColor: Colors.white),
+        text: (number != null && number.toString().trim().isNotEmpty) ? number : "No Plate",
+        style: TextStyle(color: Colors.black, fontSize: 18, backgroundColor: Colors.white),
       );
       final textPainter = TextPainter(
         text: textSpan,

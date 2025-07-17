@@ -8,10 +8,10 @@ import os
 from datetime import datetime
 
 # Load YOLO models
-print("[INFO] Loading YOLO models...")
+# print("[INFO] Loading YOLO models...")
 model = YOLO("./models/LP-detection.pt")
 model2 = YOLO("./models/Charcter-LP.pt")
-print("[INFO] YOLO models loaded.")
+# print("[INFO] YOLO models loaded.")
 
 model2Labels = {
     0: '0', 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8', 9: '9',
@@ -55,65 +55,81 @@ def log_plate(plate_text, cam_id):
             writer.writerow(["plate", "camera_id", "timestamp"])
         writer.writerow([plate_text, cam_id, datetime.now().strftime("%Y-%m-%d %H:%M:%S")])
 
-def detect_plates_on_frame(frame, cam_id):
-    # run YOLO on frame
-    print(f"[INFO] Running YOLO detection on frame. Frame shape: {frame.shape}")
+def recognize_plate_api(frame):
+    active_keys = set()
     results = model.predict(source=frame, conf=0.5)
-    print(f"[INFO] YOLO results: {results}")
-    boxes = results[0].boxes.data.cpu().numpy()
-    print(f"[INFO] Detected {len(boxes)} boxes: {boxes}")
+    boxes = results[0].boxes
+    crd = boxes.data
+    height = boxes.xywh
 
     detected_plates = []
-    active_keys = set()
 
-    for xmin, ymin, xmax, ymax, conf, label in boxes:
-        xmin, ymin, xmax, ymax = map(int, [xmin, ymin, xmax, ymax])
+    for i in range(len(crd)):
+        ht = int(height[i][3])
+        c = int(crd[i][5])  # 0=single-line, 1=double-line
+
+        xmin = int(crd[i][0])
+        ymin = int(crd[i][1])
+        xmax = int(crd[i][2])
+        ymax = int(crd[i][3])
+
         lp_img = frame[ymin:ymax, xmin:xmax]
-
         if lp_img.size == 0:
             continue
 
-        lp_img = cv2.resize(lp_img, (lp_img.shape[1] * 2, lp_img.shape[0] * 2))
-        results2 = model2.predict(source=lp_img, conf=0.5)
-        data2 = results2[0].boxes.data.cpu().numpy()
+        lp_img = cv2.resize(lp_img, (lp_img.shape[1]*2, lp_img.shape[0]*2))
+        results2 = model2.predict(source=lp_img, conf=0.55)
+        boxes2 = results2[0].boxes
+        data2 = boxes2.data
 
-        x_upper, x_lower, label_upper, label_lower = [], [], [], []
-        h = ymax - ymin
+        x_upper, x_lower = [], []
+        label_upper, label_lower = [], []
+        h = np.median(ht)
 
-        for x1, y1, x2, y2, c2, lid in data2:
-            xc, yc = (x1 + x2) / 2, (y1 + y2) / 2
-            if yc < h * 0.6:
-                x_upper.append(xc)
-                label_upper.append(int(lid))
+        for j in range(len(data2)):
+            x1, y1, x2, y2, conf, label_id = data2[j][:6].tolist()
+            x_center = int((x1 + x2) / 2)
+            y_center = int((y1 + y2) / 2)
+            if conf < 0.5:
+                continue
+            label_id = int(label_id)
+            if c == 0:
+                x_upper.append(x_center)
+                label_upper.append(label_id)
             else:
-                x_lower.append(xc)
-                label_lower.append(int(lid))
+                if y_center < (h * 0.6):
+                    x_upper.append(x_center)
+                    label_upper.append(label_id)
+                else:
+                    x_lower.append(x_center)
+                    label_lower.append(label_id)
 
-        if int(label) == 0:  # single-line
-            sorted_ids = [label_upper[k] for k in np.argsort(x_upper)]
+        if c == 0:
+            sorted_labels = [label_upper[k] for k in np.argsort(x_upper)]
         else:
-            sorted_ids = [label_upper[k] for k in np.argsort(x_upper)] + \
-                         [label_lower[k] for k in np.argsort(x_lower)]
+            sorted_labels = [label_upper[k] for k in np.argsort(x_upper)] + \
+                            [label_lower[k] for k in np.argsort(x_lower)]
 
-        plate_text = ''.join(model2Labels.get(l, '') for l in sorted_ids)
-        corrected_text = correct_plate_text(plate_text)
+        plate_text_chars = [model2Labels.get(l, '') for l in sorted_labels]
+        plate_text = ''.join(plate_text_chars)
 
-        if corrected_text:
-            key = get_box_key(xmin, ymin, xmax, ymax)
-            active_keys.add(key)
-            plate_history[key].append(corrected_text)
-            most_common = Counter(plate_history[key]).most_common(1)[0][0]
-            
-            log_plate(most_common, cam_id)
-            
-            # Draw box and text
-            cv2.rectangle(frame, (xmin, ymin), (xmax, ymax), (0, 255, 0), 2)
-            cv2.putText(frame, most_common, (xmin, ymin - 10),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 0), 2)
-            
+        if plate_text:
+            box_key = get_box_key(xmin, ymin, xmax, ymax)
+            active_keys.add(box_key)
+            plate_history[box_key].append(plate_text)
+            most_common = Counter(plate_history[box_key]).most_common(1)
+            stable_plate_text = most_common[0][0] if most_common else plate_text
+            stable_plate_text = correct_plate_text(stable_plate_text)
+
             detected_plates.append({
-                "plate_number": most_common,
+                "plate_number": stable_plate_text,
+                "bounding_box": [xmin, ymin, xmax, ymax]
+            })
+        else:
+            # Even if text is empty, include box for debugging in frontend
+            detected_plates.append({
+                "plate_number": "",
                 "bounding_box": [xmin, ymin, xmax, ymax]
             })
 
-    return frame, detected_plates
+    return detected_plates
