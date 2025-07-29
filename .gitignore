@@ -1,0 +1,61 @@
+# Ignore shell configuration and history files
+.bash
+.bash_history
+.bash_logout
+.bashrc
+.profile
+.lesshst
+.config/
+.ssh/
+.sudo_as_admin_successful
+.cache/
+.wget-hsts
+
+# Ignore IDE/Editor specific files
+.vscode-server/
+
+# Ignore Python virtual environment
+venv/
+Face_Recognition/backend/venv/
+
+# Ignore Dart/Flutter specific files
+.dart-tool/
+.pub-cache/
+flutter/
+
+# Ignore project-specific generated files and directories
+Face_Recognition/frontend/face_recognition_app/build/
+Face_Recognition/frontend/face_recognition_app/ios/Pods/
+Face_Recognition/frontend/face_recognition_app/ios/.symlinks/
+Face_Recognition/frontend/face_recognition_app/ios/Runner.xcodeproj/project.xcworkspace/
+Face_Recognition/frontend/face_recognition_app/ios/Runner.xcodeproj/xcuserdata/
+Face_Recognition/frontend/face_recognition_app/ios/Runner.xcworkspace/
+
+# Ignore common OS-specific files
+.DS_Store
+Thumbs.db
+
+# Ignore log files
+*.log
+nohup.out
+
+# Ignore screenshots and media files
+*.png
+*.mp4
+
+# Ignore build artifacts or temporary files
+app/
+sites-enabled
+output.mp4
+output_1.mp4
+output_2.mp4
+output_3.mp4
+output_4.mp4
+output_5.mp4
+snapshot.jpg
+
+# Ignore git configuration
+.gitconfig
+
+# Ignore InsightFace models if they are large and not meant to be tracked
+.insightface/

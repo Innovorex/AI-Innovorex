@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+opencv-python
+numpy
+python-multipart
+pillow
+python-dotenv
+onnxruntime
