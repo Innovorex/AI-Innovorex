@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Notification Dashboard - SSE Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #dc3545;
+            animation: pulse 2s infinite;
+        }
+        .indicator.connected {
+            background: #28a745;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #1e7e34;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        .auth-form {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        .notifications {
+            max-height: 600px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .notification {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .notification.unread {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+        .notification.unknown-face {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+        .notification-content h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+        }
+        .notification-content p {
+            margin: 0 0 10px 0;
+            color: #666;
+        }
+        .notification-meta {
+            font-size: 12px;
+            color: #888;
+        }
+        .notification-actions {
+            display: flex;
+            gap: 5px;
+        }
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 2px 0;
+        }
+        .log-entry.error {
+            color: #dc3545;
+        }
+        .log-entry.success {
+            color: #28a745;
+        }
+        .log-entry.info {
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔔 HR Real-time Notification Dashboard</h1>
+        
+        <div class="status-bar">
+            <div class="status-indicator">
+                <div class="indicator" id="connectionIndicator"></div>
+                <span id="connectionStatus">Disconnected</span>
+            </div>
+            <div>
+                <span>Notifications: <strong id="notificationCount">0</strong></span>
+                <span style="margin-left: 20px;">Unread: <strong id="unreadCount">0</strong></span>
+            </div>
+        </div>
+        
+        <div class="auth-form">
+            <label>Username:</label>
+            <input type="text" id="username" value="hr_user" placeholder="Enter username">
+            <label>Password:</label>
+            <input type="password" id="password" value="password" placeholder="Enter password">
+            <button class="btn-primary" onclick="login()">Login</button>
+            <span id="authStatus"></span>
+        </div>
+        
+        <div class="controls">
+            <button class="btn-success" onclick="connectSSE()" id="connectBtn">Connect to Stream</button>
+            <button class="btn-danger" onclick="disconnectSSE()" id="disconnectBtn" disabled>Disconnect</button>
+            <button class="btn-secondary" onclick="loadNotifications()">Refresh Notifications</button>
+            <button class="btn-secondary" onclick="createTestNotification()">Create Test Notification</button>
+            <button class="btn-secondary" onclick="markAllRead()">Mark All Read</button>
+            <button class="btn-secondary" onclick="clearLog()">Clear Log</button>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalNotifications">0</div>
+                <div>Total Notifications</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="unreadNotifications">0</div>
+                <div>Unread Notifications</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="unknownFaceAlerts">0</div>
+                <div>Unknown Face Alerts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="connectionTime">0s</div>
+                <div>Connected Time</div>
+            </div>
+        </div>
+        
+        <div class="notifications" id="notificationsList">
+            <div class="notification">
+                <div class="notification-content">
+                    <p style="text-align: center; color: #888;">No notifications loaded. Please login and refresh.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="log" id="logContainer"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:6005';
+        let accessToken = null;
+        let eventSource = null;
+        let notifications = [];
+        let connectionStartTime = null;
+        let connectionTimer = null;
+
+        function log(message, type = 'info') {
+            const logContainer = document.getElementById('logContainer');
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${timestamp}] ${message}`;
+            logContainer.appendChild(entry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        function clearLog() {
+            document.getElementById('logContainer').innerHTML = '';
+        }
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                log('Please enter username and password', 'error');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('username', username);
+                formData.append('password', password);
+
+                const response = await fetch(`${API_BASE}/users/login`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    accessToken = result.access_token;
+                    document.getElementById('authStatus').textContent = '✅ Authenticated';
+                    document.getElementById('authStatus').style.color = 'green';
+                    log('Login successful', 'success');
+                    
+                    // Auto-load notifications after login
+                    await loadNotifications();
+                } else {
+                    const error = await response.text();
+                    log(`Login failed: ${error}`, 'error');
+                    document.getElementById('authStatus').textContent = '❌ Authentication failed';
+                    document.getElementById('authStatus').style.color = 'red';
+                }
+            } catch (error) {
+                log(`Login error: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadNotifications() {
+            if (!accessToken) {
+                log('Please login first', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/notifications/`, {
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    notifications = await response.json();
+                    renderNotifications();
+                    updateStats();
+                    log(`Loaded ${notifications.length} notifications`, 'success');
+                } else {
+                    log(`Failed to load notifications: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                log(`Error loading notifications: ${error.message}`, 'error');
+            }
+        }
+
+        async function createTestNotification() {
+            if (!accessToken) {
+                log('Please login first', 'error');
+                return;
+            }
+
+            const testNotification = {
+                type: 'unknown_face',
+                title: 'Test Unknown Face Alert',
+                message: `Test notification created at ${new Date().toLocaleString()}`,
+                camera_id: 'test_camera_01',
+                image_path: '/test/images/unknown_face.jpg'
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/notifications/`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(testNotification)
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    log(`Test notification created: ${result.alert_id}`, 'success');
+                } else {
+                    log(`Failed to create test notification: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                log(`Error creating test notification: ${error.message}`, 'error');
+            }
+        }
+
+        function renderNotifications() {
+            const container = document.getElementById('notificationsList');
+            
+            if (notifications.length === 0) {
+                container.innerHTML = `
+                    <div class="notification">
+                        <div class="notification-content">
+                            <p style="text-align: center; color: #888;">No notifications found.</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = notifications.map(notification => `
+                <div class="notification ${!notification.is_read ? 'unread' : ''} ${notification.type === 'unknown_face' ? 'unknown-face' : ''}">
+                    <div class="notification-content">
+                        <h4>${notification.title}</h4>
+                        <p>${notification.message}</p>
+                        <div class="notification-meta">
+                            Camera: ${notification.camera_id} | 
+                            Type: ${notification.type} | 
+                            Created: ${new Date(notification.created_at).toLocaleString()}
+                            ${notification.image_path ? ` | Image: ${notification.image_path}` : ''}
+                        </div>
+                    </div>
+                    <div class="notification-actions">
+                        ${!notification.is_read ? `<button class="btn-primary btn-small" onclick="markAsRead(${notification.id})">Mark Read</button>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const total = notifications.length;
+            const unread = notifications.filter(n => !n.is_read).length;
+            const unknownFace = notifications.filter(n => n.type === 'unknown_face').length;
+            
+            document.getElementById('totalNotifications').textContent = total;
+            document.getElementById('unreadNotifications').textContent = unread;
+            document.getElementById('unknownFaceAlerts').textContent = unknownFace;
+            document.getElementById('notificationCount').textContent = total;
+            document.getElementById('unreadCount').textContent = unread;
+        }
+
+        function connectSSE() {
+            if (!accessToken) {
+                log('Please login first', 'error');
+                return;
+            }
+
+            if (eventSource) {
+                log('Already connected to stream', 'info');
+                return;
+            }
+
+            try {
+                eventSource = new EventSource(`${API_BASE}/notifications/stream`, {
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                });
+
+                eventSource.onopen = function(event) {
+                    log('Connected to notification stream', 'success');
+                    document.getElementById('connectionIndicator').classList.add('connected');
+                    document.getElementById('connectionStatus').textContent = 'Connected';
+                    document.getElementById('connectBtn').disabled = true;
+                    document.getElementById('disconnectBtn').disabled = false;
+                    
+                    connectionStartTime = Date.now();
+                    startConnectionTimer();
+                };
+
+                eventSource.onmessage = function(event) {
+                    try {
+                        const data = JSON.parse(event.data);
+                        
+                        if (data.type === 'connection') {
+                            log(data.message, 'info');
+                        } else if (data.type === 'heartbeat') {
+                            log('♥ Heartbeat received', 'info');
+                        } else {
+                            log(`🔔 New notification: ${data.title}`, 'success');
+                            
+                            // Add to notifications array and refresh display
+                            notifications.unshift(data);
+                            renderNotifications();
+                            updateStats();
+                            
+                            // Show browser notification if permission granted
+                            if (Notification.permission === 'granted') {
+                                new Notification(data.title, {
+                                    body: data.message,
+                                    icon: '/favicon.ico'
+                                });
+                            }
+                        }
+                    } catch (error) {
+                        log(`Error parsing SSE data: ${error.message}`, 'error');
+                    }
+                };
+
+                eventSource.onerror = function(event) {
+                    log('SSE connection error', 'error');
+                    disconnectSSE();
+                };
+
+            } catch (error) {
+                log(`Error connecting to SSE: ${error.message}`, 'error');
+            }
+        }
+
+        function disconnectSSE() {
+            if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+            }
+            
+            document.getElementById('connectionIndicator').classList.remove('connected');
+            document.getElementById('connectionStatus').textContent = 'Disconnected';
+            document.getElementById('connectBtn').disabled = false;
+            document.getElementById('disconnectBtn').disabled = true;
+            
+            if (connectionTimer) {
+                clearInterval(connectionTimer);
+                connectionTimer = null;
+            }
+            
+            log('Disconnected from notification stream', 'info');
+        }
+
+        function startConnectionTimer() {
+            connectionTimer = setInterval(() => {
+                if (connectionStartTime) {
+                    const seconds = Math.floor((Date.now() - connectionStartTime) / 1000);
+                    document.getElementById('connectionTime').textContent = `${seconds}s`;
+                }
+            }, 1000);
+        }
+
+        async function markAsRead(notificationId) {
+            if (!accessToken) {
+                log('Please login first', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/notifications/${notificationId}/read`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    log(`Notification ${notificationId} marked as read`, 'success');
+                    
+                    // Update local notifications array
+                    const notification = notifications.find(n => n.id === notificationId);
+                    if (notification) {
+                        notification.is_read = true;
+                        renderNotifications();
+                        updateStats();
+                    }
+                } else {
+                    log(`Failed to mark notification as read: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                log(`Error marking notification as read: ${error.message}`, 'error');
+            }
+        }
+
+        async function markAllRead() {
+            if (!accessToken) {
+                log('Please login first', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/notifications/mark-all-read`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${accessToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    log(result.message, 'success');
+                    
+                    // Update local notifications
+                    notifications.forEach(n => n.is_read = true);
+                    renderNotifications();
+                    updateStats();
+                } else {
+                    log(`Failed to mark all as read: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                log(`Error marking all as read: ${error.message}`, 'error');
+            }
+        }
+
+        // Request notification permission on page load
+        window.addEventListener('load', () => {
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+            log('Notification Dashboard loaded', 'info');
+        });
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', () => {
+            disconnectSSE();
+        });
+    </script>
+</body>
+</html>

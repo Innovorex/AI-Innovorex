@@ -1,0 +1,2149 @@
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /recognition/recognize HTTP/1.0" 200 OK
+Constructed playback URL: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=3&starttime=2025_07_29_17_55_00&endtime=2025_07_29_18_00_00
+Processing frame 0 at absolute timestamp 64500.00s
+Processing frame 900 at absolute timestamp 64560.00s
+Processing frame 1800 at absolute timestamp 64620.00s
+Processing frame 2700 at absolute timestamp 64680.00s
+Processing frame 3600 at absolute timestamp 64740.00s
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 1
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 2
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 3
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 4
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 5
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 6
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 7
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 8
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 9
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 10
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 11
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 12
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 13
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 14
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 15
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 16
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 17
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 18
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 19
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 20
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 21
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 22
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 23
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 24
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 25
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 26
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 27
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 28
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 29
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 30
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 31
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 32
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 33
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 34
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 35
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 36
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 37
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 38
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 39
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 40
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 41
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 42
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 43
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 44
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 45
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 46
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 47
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 48
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 49
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 50
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 51
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 52
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 53
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 54
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 55
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 56
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 57
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 58
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 59
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 60
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 61
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 62
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 63
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 64
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 65
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 66
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 67
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 68
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 69
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 70
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 71
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 72
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 73
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 74
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 75
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 76
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 77
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 78
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 79
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 80
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 81
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 82
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 83
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 84
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 85
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 86
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 87
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 88
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 89
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 90
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 91
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 92
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 93
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 94
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 95
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 96
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 97
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 98
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 99
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 100
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 101
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 102
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 103
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 104
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 105
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 106
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 107
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 108
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 109
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 110
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 111
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 112
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 113
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 114
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 115
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 116
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 117
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 118
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 119
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 120
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 121
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 122
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 123
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 124
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 125
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 126
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 127
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 128
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 129
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 130
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 131
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 132
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 133
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 134
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 135
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 136
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 137
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 138
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 139
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 140
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 141
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 142
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 143
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 144
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 145
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 146
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 147
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 148
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 149
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 150
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 151
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 152
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 153
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 154
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 155
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 156
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 157
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 158
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 159
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 160
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 161
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 162
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 163
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 164
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 165
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 166
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 167
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 168
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 169
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 170
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 171
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 172
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 173
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 174
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 175
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 176
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 177
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 178
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 179
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 180
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 181
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 182
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 183
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 184
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 185
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 186
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 187
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 188
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 189
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 190
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 191
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 192
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 193
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 194
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 195
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 196
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 197
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 198
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 199
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 200
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 201
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 202
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 203
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 204
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 205
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 206
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 207
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 208
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 209
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 210
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 211
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 212
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 213
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 214
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 215
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 216
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 217
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 218
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 219
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 220
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 221
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 222
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 223
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 224
+WARNING: Stream read timeout or end of file reached. No frames received for 15.0 seconds. Current frame position: 4500.0
+Processing frame 0 at absolute timestamp 64500.00s
+Processing frame 900 at absolute timestamp 64560.00s
+Processing frame 1800 at absolute timestamp 64620.00s
+Processing frame 2700 at absolute timestamp 64680.00s
+Processing frame 3600 at absolute timestamp 64740.00s
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 1
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 2
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 3
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 4
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 5
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 6
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 7
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 8
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 9
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 10
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 11
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 12
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 13
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 14
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 15
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 16
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 17
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 18
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 19
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 20
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 21
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 22
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 23
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 24
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 25
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 26
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 27
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 28
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 29
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 30
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 31
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 32
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 33
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 34
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 35
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 36
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 37
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 38
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 39
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 40
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 41
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 42
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 43
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 44
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 45
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 46
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 47
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 48
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 49
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 50
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 51
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 52
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 53
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 54
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 55
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 56
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 57
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 58
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 59
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 60
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 61
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 62
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 63
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 64
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 65
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 66
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 67
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 68
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 69
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 70
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 71
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 72
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 73
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 74
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 75
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 76
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 77
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 78
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 79
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 80
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 81
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 82
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 83
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 84
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 85
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 86
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 87
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 88
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 89
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 90
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 91
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 92
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 93
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 94
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 95
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 96
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 97
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 98
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 99
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 100
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 101
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 102
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 103
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 104
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 105
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 106
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 107
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 108
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 109
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 110
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 111
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 112
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 113
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 114
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 115
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 116
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 117
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 118
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 119
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 120
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 121
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 122
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 123
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 124
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 125
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 126
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 127
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 128
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 129
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 130
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 131
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 132
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 133
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 134
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 135
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 136
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 137
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 138
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 139
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 140
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 141
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 142
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 143
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 144
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 145
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 146
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 147
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 148
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 149
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 150
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 151
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 152
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 153
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 154
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 155
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 156
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 157
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 158
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 159
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 160
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 161
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 162
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 163
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 164
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 165
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 166
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 167
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 168
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 169
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 170
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 171
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 172
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 173
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 174
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 175
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 176
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 177
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 178
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 179
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 180
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 181
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 182
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 183
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 184
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 185
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 186
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 187
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 188
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 189
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 190
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 191
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 192
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 193
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 194
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 195
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 196
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 197
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 198
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 199
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 200
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 201
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 202
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 203
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 204
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 205
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 206
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 207
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 208
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 209
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 210
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 211
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 212
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 213
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 214
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 215
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 216
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 217
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 218
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 219
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 220
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 221
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 222
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 223
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 224
+WARNING: Stream read timeout or end of file reached. No frames received for 15.0 seconds. Current frame position: 4500.0
+Processing frame 0 at absolute timestamp 64500.00s
+Processing frame 900 at absolute timestamp 64560.00s
+Processing frame 1800 at absolute timestamp 64620.00s
+Processing frame 2700 at absolute timestamp 64680.00s
+Processing frame 3600 at absolute timestamp 64740.00s
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 1
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 2
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 3
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 4
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 5
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 6
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 7
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 8
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 9
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 10
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 11
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 12
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 13
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 14
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 15
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 16
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 17
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 18
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 19
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 20
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 21
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 22
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 23
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 24
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 25
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 26
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 27
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 28
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 29
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 30
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 31
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 32
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 33
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 34
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 35
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 36
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 37
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 38
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 39
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 40
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 41
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 42
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 43
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 44
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 45
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 46
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 47
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 48
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 49
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 50
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 51
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 52
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 53
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 54
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 55
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 56
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 57
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 58
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 59
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 60
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 61
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 62
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 63
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 64
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 65
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 66
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 67
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 68
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 69
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 70
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 71
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 72
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 73
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 74
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 75
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 76
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 77
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 78
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 79
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 80
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 81
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 82
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 83
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 84
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 85
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 86
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 87
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 88
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 89
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 90
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 91
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 92
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 93
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 94
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 95
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 96
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 97
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 98
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 99
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 100
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 101
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 102
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 103
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 104
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 105
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 106
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 107
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 108
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 109
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 110
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 111
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 112
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 113
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 114
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 115
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 116
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 117
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 118
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 119
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 120
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 121
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 122
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 123
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 124
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 125
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 126
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 127
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 128
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 129
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 130
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 131
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 132
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 133
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 134
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 135
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 136
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 137
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 138
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 139
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 140
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 141
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 142
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 143
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 144
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 145
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 146
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 147
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 148
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 149
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 150
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 151
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 152
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 153
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 154
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 155
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 156
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 157
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 158
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 159
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 160
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 161
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 162
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 163
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 164
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 165
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 166
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 167
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 168
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 169
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 170
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 171
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 172
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 173
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 174
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 175
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 176
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 177
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 178
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 179
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 180
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 181
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 182
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 183
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 184
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 185
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 186
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 187
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 188
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 189
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 190
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 191
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 192
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 193
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 194
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 195
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 196
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 197
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 198
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 199
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 200
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 201
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 202
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 203
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 204
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 205
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 206
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 207
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 208
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 209
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 210
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 211
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 212
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 213
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 214
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 215
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 216
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 217
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 218
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 219
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 220
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 221
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 222
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 223
+WARNING: Failed to read frame at position 4500.0. Consecutive failures: 224
+WARNING: Stream read timeout or end of file reached. No frames received for 15.0 seconds. Current frame position: 4500.0
+INFO:     49.37.130.106:0 - "POST /recognition/recognize HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2292894]
+INFO:     Started server process [2301674]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /recognition/recognize HTTP/1.0" 200 OK
+Constructed playback URL: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=3&starttime=2025_07_29_17_55_00&endtime=2025_07_29_18_00_00
+INFO:     49.37.130.106:0 - "POST /recognition/recognize HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2301674]
+INFO:     Started server process [2302744]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+Constructed playback URL: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=3&starttime=2025_07_30_11_30_00&endtime=2025_07_30_11_37_42
+INFO:     49.37.130.106:0 - "POST /recognition/recognize HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2302744]
+INFO:     Started server process [2304584]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /recognition/recognize HTTP/1.0" 200 OK
+Constructed playback URL: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=1&starttime=2025_07_30_11_30_00&endtime=2025_07_30_11_49_04
+INFO:     49.37.130.106:0 - "POST /recognition/recognize HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+Constructed playback URL: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=1&starttime=2025_07_29_17_50_00&endtime=2025_07_29_18_00_00
+INFO:     49.37.130.106:0 - "POST /recognition/recognize HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     205.169.39.57:0 - "GET / HTTP/1.0" 200 OK
+INFO:     205.169.39.167:0 - "GET / HTTP/1.0" 200 OK
+INFO:     34.122.147.229:0 - "GET / HTTP/1.0" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2304584]
+INFO:     Started server process [2305868]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+Constructed playback URL: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=3&starttime=2025_07_30_11_30_00&endtime=2025_07_30_11_40_00
+INFO:     49.37.130.106:0 - "POST /recognition/recognize HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     159.223.216.237:0 - "GET / HTTP/1.0" 200 OK
+INFO:     159.223.216.237:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2305868]
+INFO:     Started server process [2374478]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     185.247.137.200:0 - "GET / HTTP/1.0" 200 OK
+INFO:     87.236.176.172:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     162.243.114.171:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     185.247.137.121:0 - "GET / HTTP/1.0" 200 OK
+INFO:     34.42.51.70:0 - "GET / HTTP/1.0" 200 OK
+INFO:     23.27.145.154:0 - "GET / HTTP/1.0" 200 OK
+INFO:     135.148.100.196:0 - "GET / HTTP/1.0" 200 OK
+INFO:     167.94.138.204:43862 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.138.204:34138 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     167.94.138.204:34186 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.204:58930 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     167.94.138.204:58962 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.204:40166 - "GET /wiki HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.45:34416 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.138.45:50412 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.138.45:50422 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     167.94.138.45:50434 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.45:41508 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     167.94.138.45:41532 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.45:35196 - "GET /robots.txt HTTP/1.1" 404 Not Found
+INFO:     34.141.254.56:0 - "GET / HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /docs HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /openapi.json HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     198.55.98.182:0 - "GET /.git/config HTTP/1.0" 404 Not Found
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     Started server process [2690665]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+(trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/home/ai_surveillance/Face_Recognition/backend/venv/lib/python3.10/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+AttributeError: module 'bcrypt' has no attribute '__about__'
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     141.148.153.213:0 - "GET / HTTP/1.0" 200 OK
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET / HTTP/1.0" 200 OK
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET / HTTP/1.0" 200 OK
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET / HTTP/1.0" 200 OK
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET / HTTP/1.0" 200 OK
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET / HTTP/1.0" 200 OK
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET / HTTP/1.0" 200 OK
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET / HTTP/1.0" 200 OK
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     141.148.153.213:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     34.87.78.213:0 - "GET / HTTP/1.0" 200 OK
+INFO:     34.87.78.213:0 - "GET /wordpress/ HTTP/1.0" 404 Not Found
+INFO:     91.231.89.102:0 - "GET / HTTP/1.0" 200 OK
+INFO:     206.168.34.85:33128 - "GET / HTTP/1.1" 200 OK
+INFO:     206.168.34.85:33140 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     206.168.34.85:32836 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     206.168.34.85:32966 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     206.168.34.85:32990 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     206.168.34.85:36798 - "GET /security.txt HTTP/1.1" 404 Not Found
+INFO:     51.254.49.102:0 - "GET / HTTP/1.0" 200 OK
+INFO:     91.84.87.137:0 - "GET / HTTP/1.0" 200 OK
+INFO:     91.84.87.137:0 - "GET /js/twint_ch.js HTTP/1.0" 404 Not Found
+INFO:     91.84.87.137:0 - "GET /js/lkk_ch.js HTTP/1.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.154.140:38022 - "GET / HTTP/1.1" 200 OK
+INFO:     199.45.154.140:56422 - "GET / HTTP/1.1" 200 OK
+INFO:     199.45.154.140:56430 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     199.45.154.140:56436 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.154.140:56490 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     199.45.154.140:58050 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.154.140:58090 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     185.177.72.201:0 - "GET / HTTP/1.0" 200 OK
+INFO:     23.27.145.33:0 - "GET / HTTP/1.0" 200 OK
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.146.48:38500 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.146.48:39668 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.146.48:39686 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     167.94.146.48:35748 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.146.48:35072 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     167.94.146.48:35080 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.146.48:53904 - "GET /wiki HTTP/1.1" 404 Not Found
+INFO:     23.27.145.47:0 - "GET / HTTP/1.0" 200 OK
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.109:49576 - "GET / HTTP/1.1" 200 OK
+INFO:     199.45.155.109:49706 - "GET / HTTP/1.1" 200 OK
+INFO:     199.45.155.109:49740 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     199.45.155.109:49774 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.109:49882 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     199.45.155.109:35174 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.109:35232 - "GET /.well-known/security.txt HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.146.61:39212 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.146.61:60262 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.146.61:60266 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     167.94.146.61:60270 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.146.61:43130 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     167.94.146.61:43138 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.146.61:43160 - "GET /security.txt HTTP/1.1" 404 Not Found
+INFO:     49.37.130.106:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/?username=purushotham HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/?username=purushotham HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/?date=2025-08-01 HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/?date=2025-08-01 HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/?date=2025-08-01 HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "OPTIONS /cameras/available HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /docs HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /openapi.json HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /attendance/reports/?date=4%2F08%2F2025&username=purushotham HTTP/1.0" 422 Unprocessable Entity
+INFO:     49.37.130.106:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     Started server process [2816789]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2816789]
+INFO:     Started server process [2818122]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "GET /docs HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /openapi.json HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2818122]
+INFO:     Started server process [2821685]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2821685]
+INFO:     Started server process [2824458]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /users/register_image HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/register_image HTTP/1.0" 400 Bad Request
+INFO:     49.37.130.106:0 - "POST /users/register_image HTTP/1.0" 400 Bad Request
+INFO:     49.37.130.106:0 - "POST /users/register_image HTTP/1.0" 400 Bad Request
+INFO:     49.37.130.106:0 - "POST /users/register_image HTTP/1.0" 400 Bad Request
+INFO:     49.37.130.106:0 - "POST /users/register_image HTTP/1.0" 400 Bad Request
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2824458]
+INFO:     Started server process [2829285]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     207.180.240.202:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 422 Unprocessable Entity
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 422 Unprocessable Entity
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 422 Unprocessable Entity
+INFO:     103.102.87.220:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 422 Unprocessable Entity
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 422 Unprocessable Entity
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     167.94.138.195:48090 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.138.195:44024 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     167.94.138.195:51638 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.195:40734 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     167.94.138.195:50274 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.195:54256 - "GET /wiki HTTP/1.1" 404 Not Found
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 422 Unprocessable Entity
+INFO:     103.102.87.220:0 - "GET /docs HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /openapi.json HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET / HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     49.37.130.106:0 - "GET /docs HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /openapi.json HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 422 Unprocessable Entity
+INFO:     49.37.130.106:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /cameras/available HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /recognition/recognize HTTP/1.0" 200 OK
+[tcp @ 0x561197205a00] Connection to tcp://192.168.29.248:554?timeout=0 failed: No route to host
+[ WARN:0@8267.406] global cap.cpp:175 open VIDEOIO(CV_IMAGES): raised OpenCV exception:
+
+OpenCV(4.12.0) /io/opencv/modules/videoio/src/cap_images.cpp:237: error: (-5:Bad argument) CAP_IMAGES: error, expected '0?[1-9][du]' pattern, got: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=3&starttime=2025_08_01_12_00_00&endtime=2025_08_01_12_05_00 in function 'icvExtractPattern'
+
+
+Constructed playback URL: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=3&starttime=2025_08_01_12_00_00&endtime=2025_08_01_12_05_00
+ERROR: Cannot open video file or stream: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=3&starttime=2025_08_01_12_00_00&endtime=2025_08_01_12_05_00
+INFO:     49.37.130.106:0 - "POST /recognition/recognize HTTP/1.0" 500 Internal Server Error
+[tcp @ 0x5611a8529400] Connection to tcp://192.168.29.248:554?timeout=0 failed: No route to host
+[ WARN:0@8279.348] global cap.cpp:175 open VIDEOIO(CV_IMAGES): raised OpenCV exception:
+
+OpenCV(4.12.0) /io/opencv/modules/videoio/src/cap_images.cpp:237: error: (-5:Bad argument) CAP_IMAGES: error, expected '0?[1-9][du]' pattern, got: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=3&starttime=2025_08_01_12_00_00&endtime=2025_08_01_12_05_00 in function 'icvExtractPattern'
+
+
+Constructed playback URL: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=3&starttime=2025_08_01_12_00_00&endtime=2025_08_01_12_05_00
+ERROR: Cannot open video file or stream: rtsp://admin:Cctv%40007@192.168.29.248:554/cam/playback?channel=3&starttime=2025_08_01_12_00_00&endtime=2025_08_01_12_05_00
+INFO:     49.37.130.106:0 - "POST /recognition/recognize HTTP/1.0" 500 Internal Server Error
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2829285]
+INFO:     Started server process [2862833]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     49.37.130.106:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/summary/?date=2025-08-04 HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "OPTIONS /reports HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /reports HTTP/1.0" 404 Not Found
+INFO:     49.37.130.106:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /attendance/summary/?date=2025-08-04 HTTP/1.0" 200 OK
+INFO:     49.37.130.106:0 - "GET /reports HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.local HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.dev HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.development HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.prod HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.production HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.stage HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.test HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.example HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.bak HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.old HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.testing HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.env.%2A.local HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config/.env HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config/config.env HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /app/.env HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /admin/.env HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /api/.env HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /apps/.env HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /server/.env HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /backend/.env HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /aws/credentials HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.aws/credentials HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.aws/config HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config/aws.yml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config/aws.json HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /secrets.json HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /secrets.yml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /credentials.json HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /php.ini HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.user.ini HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.php.ini HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.htaccess HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /web.config HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config/config.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config/database.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config/settings.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /app/config.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /app/config/config.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /includes/config.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /inc/config.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /sites/default/settings.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /wp-config.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /wp-config-sample.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /configuration.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /local-config.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /db.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /application/config/database.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /application/config/config.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /var/www/html/phpinfo.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /var/www/html/info.php HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /docker-compose.yml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /docker-compose.override.yml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /docker-compose.prod.yml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /docker-compose.dev.yml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /Dockerfile HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.dockerignore HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /Procfile HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /storage/logs/laravel.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /storage/logs/error.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /logs/debug.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /logs/app.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /debug.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /error.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /error_log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /php_error_log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /var/log/apache2/error.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /var/log/nginx/error.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /var/log/php_errors.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /var/log/httpd/error_log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /tmp/php.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /tmp/errors.log HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /storage/framework/cache/ HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /storage/framework/views/ HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /storage/framework/sessions/ HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /db.sql HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /dump.sql HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /database.sql HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /backup.sql HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /backup_%2A.sql HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /database/database.sqlite HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /database/seeders/ HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /database/migrations/ HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /backup.zip HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.backup HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /backup.tar.gz HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /%2A.bak HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /%2A.backup HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /%2A.old HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /%2A.tmp HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.git-credentials HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.git/config HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.gitignore HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.gitlab-ci.yml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.github/workflows/ HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /composer.json HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /composer.lock HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /package.json HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /package-lock.json HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /Gemfile HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /Gemfile.lock HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /pom.xml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /build.gradle HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /settings.gradle HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /requirements.txt HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /Pipfile HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /Pipfile.lock HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.idea/workspace.xml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.vscode/settings.json HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.project HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.settings/ HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.classpath HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.htpasswd HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.npmrc HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.yarnrc HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /.DS_Store HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config.json HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config.yaml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config.yml HTTP/1.0" 404 Not Found
+INFO:     185.177.72.106:0 - "GET /config/config.json HTTP/1.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.160:0 - "GET / HTTP/1.0" 200 OK
+INFO:     167.94.138.160:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     167.94.138.160:0 - "GET /favicon.ico HTTP/1.0" 404 Not Found
+INFO:     167.94.138.160:0 - "GET /login HTTP/1.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     49.37.130.190:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.190:0 - "GET /attendance/summary/?date=2025-08-05 HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.130.190:0 - "GET /attendance/summary/?date=2025-08-05 HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "OPTIONS /reports HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "GET /reports HTTP/1.0" 404 Not Found
+INFO:     49.37.130.190:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "GET /users/ HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "GET /attendance/summary/?date=2025-08-05 HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "OPTIONS /reports HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "GET /reports HTTP/1.0" 404 Not Found
+INFO:     Started server process [2967553]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     23.27.145.19:0 - "GET / HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "OPTIONS /attendance/summary/?date=2025-08-06 HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /attendance/summary/?date=2025-08-06 HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /recognition/reports HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /attendance/summary/?date=2025-08-06 HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "POST /attendance/recognize/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "GET /attendance/summary/?date=2025-08-06 HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     Started server process [3113262]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     123.6.49.42:0 - "GET / HTTP/1.0" 200 OK
+INFO:     123.6.49.4:0 - "GET / HTTP/1.0" 200 OK
+INFO:     123.6.49.17:0 - "GET /favicon.ico HTTP/1.0" 405 Method Not Allowed
+INFO:     123.6.49.10:0 - "GET /robots.txt HTTP/1.0" 405 Method Not Allowed
+INFO:     123.6.49.9:0 - "GET /sitemap.xml HTTP/1.0" 405 Method Not Allowed
+INFO:     123.6.49.42:0 - "GET /favicon.ico HTTP/1.0" 405 Method Not Allowed
+INFO:     123.6.49.41:0 - "GET /robots.txt HTTP/1.0" 405 Method Not Allowed
+INFO:     123.6.49.6:0 - "GET /sitemap.xml HTTP/1.0" 405 Method Not Allowed
+INFO:     49.37.130.190:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "OPTIONS /attendance/summary/?date=2025-08-07 HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "GET /attendance/summary/?date=2025-08-07 HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "OPTIONS /attendance/recognize/ HTTP/1.0" 200 OK
+Received request to log attendance
+Face detected, embedding shape: 512
+Checking 4 registered users
+User purushotham: 1 embeddings
+  Confidence with purushotham: 0.6930
+  New best match: purushotham (0.6930)
+User suraj: 1 embeddings
+  Confidence with suraj: 0.1570
+User charan: 1 embeddings
+  Confidence with charan: 0.2672
+User Mahesh: 1 embeddings
+  Confidence with Mahesh: 0.0318
+Final result: {'user_id': 1, 'name': 'purushotham', 'confidence': 0.6930483277661927}
+DEBUG: Checking attendance status for time 06:47:42.411643, threshold: 10:30:00
+DEBUG: Marking as PRESENT
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 200 OK
+Received request to log attendance
+Face detected, embedding shape: 512
+Checking 4 registered users
+User purushotham: 1 embeddings
+  Confidence with purushotham: 0.7840
+  New best match: purushotham (0.7840)
+User suraj: 1 embeddings
+  Confidence with suraj: 0.1716
+User charan: 1 embeddings
+  Confidence with charan: 0.3044
+User Mahesh: 1 embeddings
+  Confidence with Mahesh: 0.0445
+Final result: {'user_id': 1, 'name': 'purushotham', 'confidence': 0.7840096694204155}
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 200 OK
+Received request to log attendance
+No faces detected in the image
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 500 Internal Server Error
+Received request to log attendance
+No faces detected in the image
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 500 Internal Server Error
+Received request to log attendance
+No faces detected in the image
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 500 Internal Server Error
+Received request to log attendance
+Face detected, embedding shape: 512
+Checking 4 registered users
+User purushotham: 1 embeddings
+  Confidence with purushotham: 0.0761
+User suraj: 1 embeddings
+  Confidence with suraj: 0.6035
+  New best match: suraj (0.6035)
+User charan: 1 embeddings
+  Confidence with charan: 0.1203
+User Mahesh: 1 embeddings
+  Confidence with Mahesh: 0.0910
+Final result: {'user_id': 2, 'name': 'suraj', 'confidence': 0.6034845554209665}
+DEBUG: Checking attendance status for time 06:47:51.140573, threshold: 10:30:00
+DEBUG: Marking as PRESENT
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 200 OK
+Received request to log attendance
+Face detected, embedding shape: 512
+Checking 4 registered users
+User purushotham: 1 embeddings
+  Confidence with purushotham: 0.0273
+User suraj: 1 embeddings
+  Confidence with suraj: 0.5974
+  New best match: suraj (0.5974)
+User charan: 1 embeddings
+  Confidence with charan: 0.0826
+User Mahesh: 1 embeddings
+  Confidence with Mahesh: 0.0809
+Final result: {'user_id': 2, 'name': 'suraj', 'confidence': 0.5974265349217521}
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 200 OK
+Received request to log attendance
+Face detected, embedding shape: 512
+Checking 4 registered users
+User purushotham: 1 embeddings
+  Confidence with purushotham: 0.0480
+User suraj: 1 embeddings
+  Confidence with suraj: 0.0481
+User charan: 1 embeddings
+  Confidence with charan: 0.2210
+  New best match: charan (0.2210)
+User Mahesh: 1 embeddings
+  Confidence with Mahesh: 0.1149
+Final result: {'user_id': 3, 'name': 'charan', 'confidence': 0.22096605206013864}
+DEBUG: Checking attendance status for time 06:47:55.086319, threshold: 10:30:00
+DEBUG: Marking as PRESENT
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 200 OK
+Received request to log attendance
+Face detected, embedding shape: 512
+Checking 4 registered users
+User purushotham: 1 embeddings
+  Confidence with purushotham: 0.1212
+User suraj: 1 embeddings
+  Confidence with suraj: 0.0906
+User charan: 1 embeddings
+  Confidence with charan: 0.4230
+  New best match: charan (0.4230)
+User Mahesh: 1 embeddings
+  Confidence with Mahesh: 0.1753
+Final result: {'user_id': 3, 'name': 'charan', 'confidence': 0.4229698681561901}
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 200 OK
+Received request to log attendance
+No faces detected in the image
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 500 Internal Server Error
+Received request to log attendance
+No faces detected in the image
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 500 Internal Server Error
+Received request to log attendance
+No faces detected in the image
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 500 Internal Server Error
+Received request to log attendance
+No faces detected in the image
+INFO:     49.37.130.190:0 - "POST /attendance/recognize/ HTTP/1.0" 500 Internal Server Error
+INFO:     49.37.130.190:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.130.190:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     127.0.0.1:57574 - "GET /health HTTP/1.1" 200 OK
+INFO:     Started server process [3290752]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     103.102.87.220:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "OPTIONS /attendance/summary/?date=2025-08-07 HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /attendance/summary/?date=2025-08-07 HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     205.210.31.239:0 - "GET / HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "OPTIONS /attendance/summary/?date=2025-08-08 HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "GET /attendance/summary/?date=2025-08-08 HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "OPTIONS /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "GET /attendance/reports/ HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "OPTIONS /attendance/summary/?date=2025-08-08 HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "GET /attendance/summary/?date=2025-08-08 HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "GET /recognition/reports HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "OPTIONS /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "POST /users/app_login HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "OPTIONS /attendance/employee/my-reports/?month=8&year=2025 HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "GET /attendance/employee/my-reports/?month=8&year=2025 HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "OPTIONS /attendance/employee/my-summary/?month=8&year=2025 HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "GET /attendance/employee/my-summary/?month=8&year=2025 HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "POST /users/app_login HTTP/1.0" 422 Unprocessable Entity
+INFO:     49.37.152.69:0 - "POST /users/app_login HTTP/1.0" 422 Unprocessable Entity
+INFO:     49.37.152.69:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     49.37.152.69:0 - "GET /docs HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "GET /docs HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "GET /openapi.json HTTP/1.0" 200 OK
+INFO:     49.37.152.69:0 - "POST /users/app_login HTTP/1.0" 422 Unprocessable Entity
+INFO:     Started server process [3402694]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:6005 (Press CTRL+C to quit)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/1k3d68.onnx landmark_3d_68 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/2d106det.onnx landmark_2d_106 ['None', 3, 192, 192] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/det_10g.onnx detection [1, 3, '?', '?'] 127.5 128.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/genderage.onnx genderage ['None', 3, 96, 96] 0.0 1.0
+Applied providers: ['CPUExecutionProvider'], with options: {'CPUExecutionProvider': {}}
+find model: /home/ai_surveillance/.insightface/models/buffalo_l/w600k_r50.onnx recognition ['None', 3, 112, 112] 127.5 127.5
+set det-size: (640, 640)
+INFO:     149.57.180.74:0 - "GET / HTTP/1.0" 200 OK
+INFO:     149.57.180.185:0 - "GET / HTTP/1.0" 200 OK
+INFO:     205.210.31.59:0 - "GET / HTTP/1.0" 200 OK
+INFO:     46.101.219.224:0 - "GET / HTTP/1.0" 200 OK
+INFO:     46.101.219.224:0 - "GET /favicon.ico HTTP/1.0" 405 Method Not Allowed
+INFO:     198.235.24.164:0 - "GET / HTTP/1.0" 200 OK
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.206:37558 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.138.206:60992 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.138.206:60996 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     167.94.138.206:32780 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.206:56752 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     167.94.138.206:56758 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.206:49484 - "GET /robots.txt HTTP/1.1" 405 Method Not Allowed
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.146.60:38072 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.146.60:38696 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.146.60:38706 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     167.94.146.60:38708 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.146.60:41670 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     167.94.146.60:41680 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.146.60:41692 - "GET /sitemap.xml HTTP/1.1" 405 Method Not Allowed
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.114:33404 - "GET / HTTP/1.1" 200 OK
+INFO:     162.142.125.114:35606 - "GET / HTTP/1.1" 200 OK
+INFO:     162.142.125.114:35608 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     162.142.125.114:35616 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.114:35622 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     162.142.125.114:50728 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.114:50754 - "GET /login HTTP/1.1" 405 Method Not Allowed
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.35:50018 - "GET / HTTP/1.1" 200 OK
+INFO:     167.94.138.35:42146 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     167.94.138.35:42158 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.35:44572 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     167.94.138.35:44580 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.35:56588 - "GET /security.txt HTTP/1.1" 405 Method Not Allowed
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     4.227.36.91:0 - "GET /robots.txt HTTP/1.0" 405 Method Not Allowed
+INFO:     20.171.207.176:0 - "GET / HTTP/1.0" 200 OK
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.92:52018 - "GET / HTTP/1.1" 200 OK
+INFO:     199.45.155.92:36804 - "GET / HTTP/1.1" 200 OK
+INFO:     199.45.155.92:36818 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     199.45.155.92:36820 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.92:36844 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     199.45.155.92:36846 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.92:38000 - "GET /sitemap.xml HTTP/1.1" 405 Method Not Allowed
+INFO:     3.252.33.102:0 - "GET / HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "OPTIONS /attendance/summary/?date=2025-08-12 HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /attendance/summary/?date=2025-08-12 HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "OPTIONS /users/ HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /users/ HTTP/1.0" 401 Unauthorized
+INFO:     103.102.87.220:0 - "OPTIONS /recognition/reports HTTP/1.0" 200 OK
+INFO:     103.102.87.220:0 - "GET /recognition/reports HTTP/1.0" 401 Unauthorized
+INFO:     206.168.34.76:60446 - "GET / HTTP/1.1" 200 OK
+INFO:     206.168.34.76:48410 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     206.168.34.76:48450 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     206.168.34.76:39904 - "GET /favicon.ico HTTP/1.1" 405 Method Not Allowed
+INFO:     206.168.34.76:40338 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     206.168.34.76:33356 - "GET /.well-known/security.txt HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:56792 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49790 - "POST /auth/login HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:49810 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55316 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49558 - "POST /users/app_login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:37398 - "POST /users/app_login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:37402 - "POST /users/app_login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:37410 - "POST /users/app_login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:37412 - "POST /users/app_login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:37414 - "POST /users/app_login HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:51936 - "POST /users/app_login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43482 - "GET /attendance/unknown-faces/ HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:43488 - "GET /attendance/unknown-faces/summary/ HTTP/1.1" 405 Method Not Allowed
+INFO:     127.0.0.1:43502 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:32950 - "GET /health HTTP/1.1" 200 OK

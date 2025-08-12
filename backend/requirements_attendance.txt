@@ -1,0 +1,11 @@
+
+# Additional requirements for attendance functionality
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary  # For PostgreSQL database connection
+python-multipart  # For file uploads in attendance
+Pillow  # For image processing
+python-jose[cryptography]  # For JWT authentication
+python-dotenv  # For environment variables
+pydantic  # For data validation

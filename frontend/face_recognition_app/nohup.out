@@ -1,0 +1,7 @@
+This application is not configured to build on the web.
+To add web support to a project, run `flutter create .`.
+Launching lib/main.dart on Web Server in debug mode...
+Waiting for connection from debug service on Web Server...      
+the Dart compiler exited unexpectedly.
+Waiting for connection from debug service on Web Server...         15.2s
+Failed to compile application.
