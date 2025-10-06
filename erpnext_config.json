@@ -1,0 +1,27 @@
+{
+  "erpnext": {
+    "server_url": "https://erp.purelandharvests.com",
+    "api_key": "8b50a0b5b01532a",
+    "api_secret": "9ad0d4dfdcbabc5",
+    "enabled": true
+  },
+  "pos_settings": {
+    "default_payment_method": "Cash",
+    "auto_submit_invoice": true,
+    "update_stock": true,
+    "default_customer_group": "Individual",
+    "default_territory": "All Territories"
+  },
+  "item_settings": {
+    "default_item_group": "Products",
+    "default_uom": "Nos",
+    "auto_create_items": true
+  },
+  "setup_instructions": [
+    "1. Replace 'yourcompany.erpnext.com' with your ERPNext server URL",
+    "2. Generate API key and secret in ERPNext (Settings > API Access)",
+    "3. Set 'enabled': true to activate integration",
+    "4. Test connection with: python3 -c 'from erpnext_integration import ERPNextConfig; config = ERPNextConfig(); erpnext = config.get_integration(); print(erpnext.test_connection() if erpnext else \"Not enabled\")'",
+    "5. Your billing system will automatically create POS invoices!"
+  ]
+}

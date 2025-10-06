@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail AI Tracking System - CCTV Surveillance</title>
+    <meta name="description" content="AI-powered retail tracking system with multi-camera CCTV surveillance, face recognition, and real-time analytics">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%23059669'/><path d='M8 12l2 2 4-4' stroke='white' stroke-width='2' fill='none'/></svg>">
+    
+    <!-- External CSS -->
+    <style>
+        /* Global reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        #root {
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Loading screen styles */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loading-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 24px;
+            border: 3px solid #059669;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        .loading-logo::before {
+            content: '📹';
+            font-size: 32px;
+            animation: rotate 3s linear infinite;
+        }
+
+        .loading-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #059669;
+            margin-bottom: 8px;
+        }
+
+        .loading-subtitle {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 32px;
+        }
+
+        .loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #374151;
+            border-top: 3px solid #059669;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 4px;
+            margin-top: 16px;
+        }
+
+        .loading-dot {
+            width: 6px;
+            height: 6px;
+            background: #059669;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out;
+        }
+
+        .loading-dot:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dot:nth-child(2) { animation-delay: -0.16s; }
+        .loading-dot:nth-child(3) { animation-delay: 0s; }
+
+        /* Error fallback styles */
+        .error-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .error-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+        }
+
+        .error-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ef4444;
+            margin-bottom: 12px;
+        }
+
+        .error-message {
+            font-size: 16px;
+            color: #9ca3af;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #047857;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #9ca3af;
+            border: 1px solid #374151;
+        }
+
+        .btn-secondary:hover {
+            color: white;
+            border-color: #6b7280;
+        }
+
+        /* Animations */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* CCTV-specific themes and utilities */
+        .bg-cctv-dark { background: #0a0a0a; }
+        .bg-cctv-surface { background: #1a1a1a; }
+        .text-cctv-primary { color: #059669; }
+        .text-cctv-secondary { color: #9ca3af; }
+        .border-cctv { border-color: #374151; }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .loading-text { font-size: 16px; }
+            .loading-subtitle { font-size: 12px; }
+            .error-title { font-size: 20px; }
+            .error-message { font-size: 14px; }
+            .error-actions { flex-direction: column; width: 100%; max-width: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- React App Root -->
+    <div id="root">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="loading-logo"></div>
+            <div class="loading-text">Retail AI Tracking System</div>
+            <div class="loading-subtitle">Initializing CCTV surveillance and AI models...</div>
+            <div class="loading-spinner"></div>
+            <div class="loading-dots">
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+            </div>
+        </div>
+        
+        <!-- Error Fallback (hidden by default) -->
+        <div id="error-screen" class="error-screen" style="display: none;">
+            <div class="error-icon">⚠️</div>
+            <div class="error-title">System Error</div>
+            <div class="error-message">
+                The retail tracking system encountered an error and cannot load properly. 
+                Please check your internet connection and try again.
+            </div>
+            <div class="error-actions">
+                <button class="btn btn-primary" onclick="window.location.reload()">
+                    Reload System
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='/debug'">
+                    Debug Console
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- React and ReactDOM from CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- Babel for JSX compilation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Lucide React Icons -->
+    <script src="https://unpkg.com/lucide-react@latest/dist/umd/lucide-react.js"></script>
+
+    <!-- Main Application Script -->
+    <script type="text/babel">
+        const { useState, useEffect, createContext, useContext } = React;
+        const { createRoot } = ReactDOM;
+
+        // Error boundary component
+        class ErrorBoundary extends React.Component {
+            constructor(props) {
+                super(props);
+                this.state = { hasError: false, error: null };
+            }
+
+            static getDerivedStateFromError(error) {
+                return { hasError: true, error };
+            }
+
+            componentDidCatch(error, errorInfo) {
+                console.error('React Error Boundary caught an error:', error, errorInfo);
+                
+                // Show error screen
+                const errorScreen = document.getElementById('error-screen');
+                const loadingScreen = document.getElementById('loading-screen');
+                
+                if (loadingScreen) loadingScreen.style.display = 'none';
+                if (errorScreen) errorScreen.style.display = 'flex';
+            }
+
+            render() {
+                if (this.state.hasError) {
+                    return React.createElement('div', {
+                        style: {
+                            padding: '48px 24px',
+                            textAlign: 'center',
+                            background: '#0a0a0a',
+                            color: '#ffffff',
+                            minHeight: '100vh',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'center',
+                            alignItems: 'center'
+                        }
+                    }, [
+                        React.createElement('div', { key: 'icon', style: { fontSize: '64px', marginBottom: '24px' } }, '🔧'),
+                        React.createElement('h1', { key: 'title', style: { fontSize: '24px', marginBottom: '12px', color: '#ef4444' } }, 'Component Error'),
+                        React.createElement('p', { key: 'message', style: { fontSize: '16px', color: '#9ca3af', marginBottom: '32px' } }, 
+                            'A component error occurred. Please refresh the page to try again.'),
+                        React.createElement('button', {
+                            key: 'reload',
+                            onClick: () => window.location.reload(),
+                            style: {
+                                padding: '12px 24px',
+                                background: '#059669',
+                                color: 'white',
+                                border: 'none',
+                                borderRadius: '6px',
+                                fontSize: '14px',
+                                fontWeight: '600',
+                                cursor: 'pointer'
+                            }
+                        }, 'Reload Application')
+                    ]);
+                }
+
+                return this.props.children;
+            }
+        }
+
+        // Application loader
+        async function loadApp() {
+            try {
+                // Hide loading screen after components load
+                const hideLoading = () => {
+                    const loadingScreen = document.getElementById('loading-screen');
+                    if (loadingScreen) {
+                        loadingScreen.classList.add('fade-out');
+                        setTimeout(() => {
+                            loadingScreen.style.display = 'none';
+                        }, 500);
+                    }
+                };
+
+                // Simulate loading time for better UX
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                // Import and render the main App component
+                const App = (await import('./components/App.jsx')).default;
+                
+                // Create React root and render
+                const root = createRoot(document.getElementById('root'));
+                root.render(
+                    React.createElement(ErrorBoundary, null,
+                        React.createElement(App)
+                    )
+                );
+
+                // Hide loading screen
+                hideLoading();
+
+            } catch (error) {
+                console.error('Failed to load application:', error);
+                
+                // Show error screen
+                const errorScreen = document.getElementById('error-screen');
+                const loadingScreen = document.getElementById('loading-screen');
+                
+                if (loadingScreen) loadingScreen.style.display = 'none';
+                if (errorScreen) {
+                    errorScreen.style.display = 'flex';
+                    errorScreen.querySelector('.error-message').textContent = 
+                        `Failed to load application: ${error.message}. Please check the console for more details.`;
+                }
+            }
+        }
+
+        // Global error handler
+        window.addEventListener('error', (event) => {
+            console.error('Global error:', event.error);
+        });
+
+        window.addEventListener('unhandledrejection', (event) => {
+            console.error('Unhandled promise rejection:', event.reason);
+        });
+
+        // Start the application when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadApp);
+        } else {
+            loadApp();
+        }
+
+        // Expose global utilities for debugging
+        window.RetailAI = {
+            reload: () => window.location.reload(),
+            debug: () => window.location.href = '/debug',
+            version: '1.0.0'
+        };
+    </script>
+
+    <!-- Service Worker for offline support (optional) -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

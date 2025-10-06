@@ -1,0 +1,93 @@
+{
+  "mode": "webcam",
+  "camera_setup": {
+    "entrance": {
+      "camera_id": 0,
+      "usb_index": 0,
+      "resolution": [640, 480],
+      "fps": 30,
+      "purpose": "face_recognition",
+      "location": "entrance_door",
+      "enabled": true,
+      "connection_type": "usb"
+    },
+    "shopping": {
+      "camera_1": {
+        "camera_id": 0,
+        "usb_index": 0,
+        "resolution": [640, 480],
+        "fps": 25,
+        "purpose": "item_tracking",
+        "location": "shopping_area_1",
+        "enabled": true,
+        "connection_type": "usb"
+      },
+      "camera_2": {
+        "camera_id": 0,
+        "usb_index": 0,
+        "resolution": [640, 480],
+        "fps": 25,
+        "purpose": "item_tracking",
+        "location": "shopping_area_2",
+        "enabled": true,
+        "connection_type": "usb"
+      },
+      "camera_3": {
+        "camera_id": 0,
+        "usb_index": 0,
+        "resolution": [640, 480],
+        "fps": 25,
+        "purpose": "item_tracking",
+        "location": "shopping_area_3",
+        "enabled": true,
+        "connection_type": "usb"
+      },
+      "camera_4": {
+        "camera_id": 0,
+        "usb_index": 0,
+        "resolution": [640, 480],
+        "fps": 25,
+        "purpose": "item_tracking",
+        "location": "shopping_area_4",
+        "enabled": true,
+        "connection_type": "usb"
+      }
+    },
+    "billing": {
+      "face_camera": {
+        "camera_id": 0,
+        "usb_index": 0,
+        "resolution": [640, 480],
+        "fps": 30,
+        "purpose": "face_recognition",
+        "location": "billing_counter_face",
+        "enabled": true,
+        "connection_type": "usb"
+      },
+      "item_camera": {
+        "camera_id": 0,
+        "usb_index": 0,
+        "resolution": [640, 480],
+        "fps": 25,
+        "purpose": "item_scanning",
+        "location": "billing_counter_items",
+        "enabled": true,
+        "connection_type": "usb"
+      }
+    }
+  },
+  "setup_instructions": {
+    "webcam_mode": [
+      "1. Using laptop webcam for all zones (testing mode)",
+      "2. All cameras use USB index 0 (laptop webcam)",
+      "3. Lower resolution for better performance",
+      "4. To switch back to CCTV: python3 switch_camera_mode.py cctv"
+    ],
+    "testing_notes": [
+      "- This mode shares the same webcam across all zones",
+      "- Perfect for testing the system functionality",
+      "- Face recognition and item tracking will work",
+      "- Multiple 'camera views' show the same webcam feed"
+    ]
+  }
+}

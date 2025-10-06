@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail AI Tracking System - CCTV Surveillance</title>
+    
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CCTV Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#059669',
+                        success: '#10b981',
+                        warning: '#f59e0b', 
+                        destructive: '#ef4444',
+                        muted: '#6b7280',
+                        border: '#374151',
+                        background: '#0a0a0a',
+                        foreground: '#ffffff',
+                        card: '#1a1a1a'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+        }
+        
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #374151;
+            border-top: 3px solid #059669;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <div id="root">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen">
+            <div class="flex flex-col items-center">
+                <div class="w-20 h-20 border-4 border-green-600 rounded-full flex items-center justify-center mb-6">
+                    <span class="text-3xl">📹</span>
+                </div>
+                <h1 class="text-xl font-bold text-green-600 mb-2">Retail AI Tracking System</h1>
+                <p class="text-gray-400 mb-8">Initializing CCTV surveillance...</p>
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- React CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Face detection library -->
+    <script src="https://unpkg.com/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+    <!-- Main App -->
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const { createRoot } = ReactDOM;
+
+        // Simple Icon Component using emoji/text
+        const Icon = ({ name, className = "w-5 h-5" }) => {
+            const icons = {
+                camera: "📹",
+                user: "👤",
+                shopping: "🛒",
+                credit: "💳",
+                receipt: "🧾",
+                monitor: "🖥️",
+                settings: "⚙️",
+                eye: "👁️",
+                users: "👥",
+                activity: "📊",
+                refresh: "🔄",
+                search: "🔍",
+                download: "⬇️",
+                check: "✅",
+                alert: "⚠️",
+                lock: "🔒",
+                shield: "🛡️"
+            };
+            
+            return React.createElement('span', {
+                className: `inline-block ${className}`,
+                style: { fontSize: '1.2em' }
+            }, icons[name] || "📋");
+        };
+
+        // Simple Tab Component
+        const Tabs = ({ children, defaultValue, onValueChange }) => {
+            const [activeTab, setActiveTab] = useState(defaultValue);
+            
+            const handleTabChange = (value) => {
+                setActiveTab(value);
+                if (onValueChange) onValueChange(value);
+            };
+
+            return React.createElement('div', { className: 'w-full' },
+                React.Children.map(children, child => {
+                    if (child.props.isList) {
+                        return React.cloneElement(child, { activeTab, onTabChange: handleTabChange });
+                    } else if (child.props.isContent) {
+                        return React.cloneElement(child, { activeTab });
+                    }
+                    return child;
+                })
+            );
+        };
+
+        const TabsList = ({ children, activeTab, onTabChange }) => {
+            return React.createElement('div', {
+                className: 'flex bg-gray-800 rounded-lg p-1 mb-4'
+            }, React.Children.map(children, child =>
+                React.cloneElement(child, { activeTab, onTabChange })
+            ));
+        };
+
+        const TabsTrigger = ({ value, children, activeTab, onTabChange }) => {
+            const isActive = activeTab === value;
+            return React.createElement('button', {
+                className: `px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                    isActive ? 'bg-green-600 text-white' : 'text-gray-400 hover:text-white'
+                }`,
+                onClick: () => onTabChange(value)
+            }, children);
+        };
+
+        const TabsContent = ({ value, children, activeTab }) => {
+            if (activeTab !== value) return null;
+            return React.createElement('div', { className: 'mt-4' }, children);
+        };
+
+        // Simple Card Components
+        const Card = ({ children, className = "" }) => {
+            return React.createElement('div', {
+                className: `bg-gray-800 border border-gray-700 rounded-lg shadow-lg ${className}`
+            }, children);
+        };
+
+        const CardHeader = ({ children, className = "" }) => {
+            return React.createElement('div', {
+                className: `p-6 pb-4 ${className}`
+            }, children);
+        };
+
+        const CardTitle = ({ children, className = "" }) => {
+            return React.createElement('h3', {
+                className: `text-lg font-semibold text-white ${className}`
+            }, children);
+        };
+
+        const CardContent = ({ children, className = "" }) => {
+            return React.createElement('div', {
+                className: `p-6 pt-0 ${className}`
+            }, children);
+        };
+
+        // Simple Button Component
+        const Button = ({ children, onClick, className = "", variant = "default", ...props }) => {
+            const baseClass = "px-4 py-2 rounded-md font-medium transition-colors disabled:opacity-50";
+            const variants = {
+                default: "bg-green-600 hover:bg-green-700 text-white",
+                outline: "border border-gray-600 hover:bg-gray-700 text-white",
+                ghost: "hover:bg-gray-700 text-white"
+            };
+            
+            return React.createElement('button', {
+                className: `${baseClass} ${variants[variant]} ${className}`,
+                onClick,
+                ...props
+            }, children);
+        };
+
+        // Simple Input Component
+        const Input = ({ className = "", ...props }) => {
+            return React.createElement('input', {
+                className: `px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:border-green-500 ${className}`,
+                ...props
+            });
+        };
+
+        // Simple Badge Component
+        const Badge = ({ children, className = "" }) => {
+            return React.createElement('span', {
+                className: `inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-600 text-white ${className}`
+            }, children);
+        };
+
+        // Main App Component
+        const App = () => {
+            const [activeZone, setActiveZone] = useState('entrance');
+            const [currentTime, setCurrentTime] = useState(new Date());
+            const [stats, setStats] = useState({
+                cameras: 7,
+                customers: 0,
+                activeCarts: 0,
+                billing: 0
+            });
+            const [showModal, setShowModal] = useState(false);
+            const [modalData, setModalData] = useState(null);
+            const [detailedData, setDetailedData] = useState({
+                customers: [],
+                carts: [],
+                bills: []
+            });
+            const [cameraStream, setCameraStream] = useState(null);
+            const [cameraError, setCameraError] = useState(null);
+            const [faceDetected, setFaceDetected] = useState(false);
+            const [customerName, setCustomerName] = useState('');
+            const [recognizedCustomer, setRecognizedCustomer] = useState(null);
+            const [detectionStatus, setDetectionStatus] = useState('Ready - Point camera at face');
+            const [faceBoxes, setFaceBoxes] = useState([]);
+            const [isDetecting, setIsDetecting] = useState(false);
+
+            useEffect(() => {
+                const timer = setInterval(() => setCurrentTime(new Date()), 1000);
+                return () => clearInterval(timer);
+            }, []);
+
+            // Load stats data with stable updates
+            useEffect(() => {
+                const loadStats = async () => {
+                    try {
+                        const [customersRes, cartsRes, billsRes] = await Promise.allSettled([
+                            fetch('http://localhost:8001/customers/active/realtime'),
+                            fetch('http://localhost:8001/carts'),
+                            fetch('http://localhost:8001/bills')
+                        ]);
+                        
+                        const customers = customersRes.status === 'fulfilled' && customersRes.value.ok ? 
+                            await customersRes.value.json() : [];
+                        const carts = cartsRes.status === 'fulfilled' && cartsRes.value.ok ? 
+                            await cartsRes.value.json() : [];
+                        const bills = billsRes.status === 'fulfilled' && billsRes.value.ok ? 
+                            await billsRes.value.json() : [];
+                        
+                        // Only update if values actually changed to prevent unnecessary re-renders
+                        setStats(prevStats => {
+                            const newStats = {
+                                cameras: 7,
+                                customers: customers.length,
+                                activeCarts: carts.length,
+                                billing: bills.length
+                            };
+                            
+                            // Compare with previous stats
+                            if (JSON.stringify(prevStats) !== JSON.stringify(newStats)) {
+                                return newStats;
+                            }
+                            return prevStats;
+                        });
+                        
+                        setDetailedData(prevData => {
+                            const newData = { customers, carts, bills };
+                            // Only update if data changed
+                            if (JSON.stringify(prevData) !== JSON.stringify(newData)) {
+                                return newData;
+                            }
+                            return prevData;
+                        });
+                    } catch (error) {
+                        console.error('Failed to load stats:', error);
+                    }
+                };
+                
+                // Load stats initially
+                loadStats();
+
+                // Set up interval for periodic refresh
+                const intervalId = setInterval(loadStats, 5000); // Refresh every 5 seconds
+
+                // Cleanup interval on component unmount
+                return () => clearInterval(intervalId);
+            }, []); // Empty dependency array means this effect runs once on mount and cleans up on unmount
+
+            // Handle stats card clicks
+            const handleStatsClick = (type) => {
+                let title, data, description;
+                
+                switch (type) {
+                    case 'cameras':
+                        title = 'Camera System Status';
+                        data = Array.from({length: 7}, (_, i) => ({
+                            id: i + 1,
+                            name: i === 0 ? 'Entrance Camera' : 
+                                  i <= 4 ? `Shopping Camera ${i}` : 
+                                  i === 5 ? 'Billing Face Camera' : 'Billing Item Camera',
+                            status: 'Online',
+                            location: i === 0 ? 'Entrance Zone' :
+                                     i <= 4 ? 'Shopping Zone' : 'Billing Zone'
+                        }));
+                        description = 'CCTV camera system status';
+                        break;
+                    case 'customers':
+                        title = 'Active Customers';
+                        data = detailedData.customers;
+                        description = 'Customers currently in the store';
+                        break;
+                    case 'carts':
+                        title = 'Active Shopping Carts';
+                        data = detailedData.carts;
+                        description = 'Customers currently shopping with items in cart';
+                        break;
+                    case 'billing':
+                        title = 'Billing Zone Activity';
+                        data = detailedData.bills;
+                        description = 'Customers currently at checkout/billing';
+                        break;
+                    default:
+                        return;
+                }
+                
+                setModalData({ type, title, data, description });
+                setShowModal(true);
+            };
+
+            // Initialize camera access
+            const initializeCamera = async () => {
+                try {
+                    setCameraError(null);
+                    const stream = await navigator.mediaDevices.getUserMedia({ 
+                        video: { 
+                            width: 640, 
+                            height: 480,
+                            facingMode: 'user'
+                        },
+                        audio: false
+                    });
+                    setCameraStream(stream);
+                    console.log('✅ Camera access granted');
+                    return stream;
+                } catch (error) {
+                    console.error('❌ Camera access denied:', error);
+                    setCameraError(error.message);
+                    return null;
+                }
+            };
+
+            // Request camera permission on app load
+            useEffect(() => {
+                initializeCamera();
+                
+                // Cleanup camera stream on unmount
+                return () => {
+                    if (cameraStream) {
+                        cameraStream.getTracks().forEach(track => track.stop());
+                    }
+                };
+            }, []);
+
+            // Simplified and stable face detection
+            const detectFaces = async (video) => {
+                // Prevent multiple concurrent detections
+                if (isDetecting) {
+                    return;
+                }
+                
+                try {
+                    setIsDetecting(true);
+                    setDetectionStatus('📸 Capturing frame...');
+                    
+                    // Capture current frame
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    ctx.drawImage(video, 0, 0);
+                    
+                    setDetectionStatus('🚀 Sending to AI for analysis...');
+                    
+                    // Send frame to backend for face recognition
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.8));
+                    const formData = new FormData();
+                    formData.append('frame', blob);
+                    formData.append('zone', 'entrance');
+                    
+                    setDetectionStatus('🧠 AI analyzing faces...');
+                    
+                    const response = await fetch('http://localhost:8001/upload_frame', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (response.ok) {
+                        const result = await response.json();
+                        console.log('🔍 Face recognition result:', result);
+                        
+                        // Process results
+                        if (result.faces && result.faces.length > 0) {
+                            setFaceBoxes(result.faces);
+                            setFaceDetected(true);
+                            
+                            const recognizedFace = result.faces.find(face => face.recognized && face.name);
+                            
+                            if (recognizedFace) {
+                                setRecognizedCustomer({
+                                    name: recognizedFace.name,
+                                    person_id: recognizedFace.name.toLowerCase().replace(/\s+/g, '_')
+                                });
+                                setDetectionStatus(`✅ Welcome back, ${recognizedFace.name}!`);
+                                console.log(`✅ Customer recognized: ${recognizedFace.name}`);
+                            } else if (result.unknown_person_detected) { // Explicitly check the new flag
+                                setRecognizedCustomer(null);
+                                setDetectionStatus('👤 Unknown face detected - Please register!');
+                                console.log('👤 Unknown person detected, prompting for registration.');
+                                
+                                // Auto-focus on name input for quick registration
+                                if (!customerName.trim()) {
+                                    setTimeout(() => {
+                                        const nameInput = document.querySelector('input[placeholder="Enter customer name for registration"]');
+                                        if (nameInput) nameInput.focus();
+                                    }, 100);
+                                }
+                            } else {
+                                setRecognizedCustomer(null);
+                                setDetectionStatus('🔍 No recognized faces detected.');
+                                console.log('🔍 No recognized faces detected.');
+                            }
+                        } else {
+                            setFaceBoxes([]);
+                            setFaceDetected(false);
+                            setRecognizedCustomer(null);
+                            setDetectionStatus('🔍 No faces detected - Position face in camera');
+                            console.log('🔍 No faces detected in current frame');
+                        }
+                    } else {
+                        setDetectionStatus('❌ Backend connection failed - Check server');
+                        console.error('Backend response not OK:', response.status);
+                    }
+                } catch (error) {
+                    console.error('Face detection error:', error);
+                    setDetectionStatus('⚠️ Detection error - Check connection');
+                } finally {
+                    setIsDetecting(false);
+                }
+            };
+
+            // Fixed customer registration function
+            const registerCustomer = async () => {
+                if (!customerName.trim()) {
+                    alert('❌ Please enter a customer name');
+                    return;
+                }
+
+                try {
+                    setDetectionStatus('📸 Capturing photo for registration...');
+                    
+                    // Find the entrance video element
+                    const videos = document.querySelectorAll('video');
+                    const video = videos[0]; // First video should be entrance camera
+                    
+                    if (!video || video.readyState !== 4) {
+                        alert('❌ Camera not ready. Please wait for video to load.');
+                        return;
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    ctx.drawImage(video, 0, 0);
+                    
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+                    const formData = new FormData();
+                    formData.append('frame', blob);  // Use 'frame' to match backend
+                    formData.append('name', customerName.trim());
+
+                    const response = await fetch('http://localhost:8001/register_face', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        console.log('Registration result:', result);
+                        alert(`✅ Customer "${customerName}" registered successfully!`);
+                        setCustomerName('');
+                        setDetectionStatus('✅ Registration complete - Try face detection now!');
+                        
+                        // Trigger immediate detection to verify registration
+                        setTimeout(() => detectFaces(video), 1000);
+                    } else {
+                        const error = await response.text();
+                        console.error('Registration failed:', error);
+                        alert('❌ Registration failed. Please ensure your face is visible and try again.');
+                        setDetectionStatus('❌ Registration failed');
+                    }
+                } catch (error) {
+                    console.error('Registration error:', error);
+                    alert('❌ Registration failed. Please check your internet connection.');
+                    setDetectionStatus('❌ Registration error');
+                }
+            };
+
+            // Item detection function for shopping zones
+            const detectItems = async (video, cameraIndex) => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    
+                    ctx.drawImage(video, 0, 0);
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.8));
+                    const formData = new FormData();
+                    formData.append('frame', blob);
+                    formData.append('zone', `shopping_${cameraIndex + 1}`);
+                    
+                    try {
+                        const response = await fetch('http://localhost:8001/upload_frame', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        if (response.ok) {
+                            const result = await response.json();
+                            console.log(`Shopping camera ${cameraIndex + 1} processed:`, result);
+                        }
+                    } catch (error) {
+                        console.error('Item detection upload error:', error);
+                    }
+                } catch (error) {
+                    console.error('Item detection error:', error);
+                }
+            };
+
+            // Face overlay component to draw bounding boxes
+            const FaceOverlay = ({ faceBoxes, videoRef }) => {
+                const canvasRef = React.useRef(null);
+                
+                React.useEffect(() => {
+                    if (canvasRef.current && videoRef.current && faceBoxes.length > 0) {
+                        const canvas = canvasRef.current;
+                        const video = videoRef.current;
+                        const ctx = canvas.getContext('2d');
+                        
+                        // Set canvas size to match video
+                        canvas.width = video.offsetWidth;
+                        canvas.height = video.offsetHeight;
+                        
+                        // Clear canvas
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        
+                        // Calculate scale factors
+                        const scaleX = canvas.width / video.videoWidth;
+                        const scaleY = canvas.height / video.videoHeight;
+                        
+                        // Draw bounding boxes
+                        faceBoxes.forEach(face => {
+                            const x = face.x * scaleX;
+                            const y = face.y * scaleY;
+                            const w = face.w * scaleX;
+                            const h = face.h * scaleY;
+                            
+                            // Draw rectangle
+                            ctx.strokeStyle = face.recognized ? '#10b981' : '#f59e0b'; // Green for recognized, yellow for unknown
+                            ctx.lineWidth = 3;
+                            ctx.strokeRect(x, y, w, h);
+                            
+                            // Draw label background
+                            const label = face.name || 'Unknown';
+                            ctx.font = '14px Arial';
+                            const textWidth = ctx.measureText(label).width;
+                            ctx.fillStyle = face.recognized ? '#10b981' : '#f59e0b';
+                            ctx.fillRect(x, y - 25, textWidth + 10, 20);
+                            
+                            // Draw label text
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fillText(label, x + 5, y - 8);
+                        });
+                    }
+                }, [faceBoxes, videoRef]);
+                
+                return React.createElement('canvas', {
+                    ref: canvasRef,
+                    style: {
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        width: '100%',
+                        height: '100%',
+                        pointerEvents: 'none',
+                        zIndex: 10
+                    }
+                });
+            };
+
+            // Video component for camera feed
+            const CameraFeed = ({ title, purpose, showDetection = false, cameraIndex = null }) => {
+                const videoRef = React.useRef(null);
+                
+                React.useEffect(() => {
+                    if (cameraStream && videoRef.current) {
+                        videoRef.current.srcObject = cameraStream;
+                        
+                        // Start detection based on camera type
+                        if (showDetection) {
+                            // Wait a moment for video to stabilize, then start detection
+                            const startDetection = () => {
+                                const interval = setInterval(() => {
+                                    if (videoRef.current && videoRef.current.readyState === 4 && !isDetecting) {
+                                        detectFaces(videoRef.current);
+                                    }
+                                }, 5000); // Every 5 seconds to reduce load and flickering
+                                
+                                return interval;
+                            };
+                            
+                            const timeout = setTimeout(() => {
+                                const interval = startDetection();
+                                return () => clearInterval(interval);
+                            }, 2000); // Wait 2 seconds before starting
+                            
+                            return () => {
+                                clearTimeout(timeout);
+                            };
+                        } else if (cameraIndex !== null) {
+                            // Item detection for shopping cameras
+                            const interval = setInterval(() => {
+                                if (videoRef.current && videoRef.current.readyState === 4) {
+                                    detectItems(videoRef.current, cameraIndex);
+                                }
+                            }, 2000); // Check every 2 seconds for items
+                            
+                            return () => clearInterval(interval);
+                        }
+                    }
+                }, [cameraStream, showDetection]);
+
+                if (cameraError) {
+                    return React.createElement('div', {
+                        className: 'bg-gray-900 rounded-lg p-8 text-center'
+                    }, [
+                        React.createElement('div', {
+                            key: 'error-icon',
+                            className: 'text-6xl mb-4'
+                        }, '❌'),
+                        React.createElement('p', {
+                            key: 'error-text',
+                            className: 'text-red-400 mb-2'
+                        }, 'Camera Access Denied'),
+                        React.createElement('p', {
+                            key: 'error-detail',
+                            className: 'text-gray-400 text-sm'
+                        }, cameraError),
+                        React.createElement('button', {
+                            key: 'retry-btn',
+                            onClick: initializeCamera,
+                            className: 'mt-4 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md'
+                        }, 'Grant Camera Permission')
+                    ]);
+                }
+
+                return React.createElement('div', {
+                    className: 'bg-gray-900 rounded-lg p-4 text-center'
+                }, [
+                    React.createElement('h4', {
+                        key: 'title',
+                        className: 'text-sm font-medium text-white mb-2'
+                    }, title),
+                    cameraStream ? React.createElement('div', {
+                        key: 'video-container',
+                        className: 'relative',
+                        style: { minHeight: '300px', maxHeight: '400px' }
+                    }, [
+                        React.createElement('video', {
+                            key: 'video',
+                            ref: videoRef,
+                            autoPlay: true,
+                            muted: true,
+                            className: 'w-full rounded-lg bg-black',
+                            style: { minHeight: '300px', maxHeight: '400px' }
+                        }),
+                        showDetection ? React.createElement(FaceOverlay, {
+                            key: 'overlay',
+                            faceBoxes: faceBoxes,
+                            videoRef: videoRef
+                        }) : null
+                    ]) : React.createElement('div', {
+                        key: 'loading',
+                        className: 'w-full bg-gray-800 rounded-lg flex items-center justify-center',
+                        style: { minHeight: '300px' }
+                    }, [
+                        React.createElement('div', {
+                            key: 'spinner',
+                            className: 'text-2xl mb-2'
+                        }, '📹'),
+                        React.createElement('p', {
+                            key: 'text',
+                            className: 'text-gray-400 text-sm'
+                        }, 'Initializing camera...')
+                    ]),
+                    React.createElement('p', {
+                        key: 'purpose',
+                        className: 'text-xs text-gray-500 mt-2'
+                    }, purpose),
+                    showDetection ? React.createElement('div', {
+                        key: 'detection-status',
+                        className: `mt-2 px-2 py-1 rounded text-xs ${
+                            recognizedCustomer ? 'bg-green-600 text-white' : 
+                            faceDetected ? 'bg-blue-600 text-white' : 
+                            'bg-gray-600 text-white'
+                        }`
+                    }, detectionStatus) : null,
+                    recognizedCustomer ? React.createElement('div', {
+                        key: 'customer-info',
+                        className: 'mt-2 p-3 bg-green-800 rounded-lg border border-green-600'
+                    }, [
+                        React.createElement('div', { key: 'name', className: 'font-semibold text-green-300' }, `Customer: ${recognizedCustomer.name}`),
+                        React.createElement('div', { key: 'id', className: 'text-xs text-green-400' }, `ID: ${recognizedCustomer.person_id}`),
+                        React.createElement('div', { key: 'status', className: 'text-xs text-green-400' }, 'Registered Customer ✅')
+                    ]) : null
+                ]);
+            };
+
+            // Hide loading screen
+            useEffect(() => {
+                const loadingScreen = document.getElementById('loading-screen');
+                if (loadingScreen) {
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 2000);
+                }
+            }, []);
+
+            const zones = [
+                { id: 'entrance', name: 'Entrance Zone', icon: 'user' },
+                { id: 'shopping', name: 'Shopping Zone', icon: 'shopping' },
+                { id: 'billing', name: 'Billing Zone', icon: 'credit' },
+                { id: 'carts', name: 'Carts Management', icon: 'receipt' },
+                { id: 'bills', name: 'Bills History', icon: 'receipt' },
+                { id: 'monitoring', name: 'System Monitoring', icon: 'monitor' }
+            ];
+
+            return React.createElement('div', { className: 'min-h-screen bg-black text-white' }, [
+                // Header
+                React.createElement('header', {
+                    key: 'header',
+                    className: 'bg-gray-900 border-b border-gray-800 px-6 py-4'
+                }, [
+                    React.createElement('div', {
+                        key: 'header-content',
+                        className: 'flex items-center justify-between'
+                    }, [
+                        React.createElement('div', {
+                            key: 'title',
+                            className: 'flex items-center space-x-3'
+                        }, [
+                            React.createElement(Icon, { key: 'icon', name: 'camera', className: 'w-8 h-8' }),
+                            React.createElement('div', { key: 'text' }, [
+                                React.createElement('h1', {
+                                    key: 'h1',
+                                    className: 'text-xl font-bold text-green-400'
+                                }, 'Retail AI Tracking System'),
+                                React.createElement('p', {
+                                    key: 'p',
+                                    className: 'text-sm text-gray-400'
+                                }, 'CCTV Surveillance & Analytics Platform')
+                            ])
+                        ]),
+                        React.createElement('div', {
+                            key: 'status',
+                            className: 'flex items-center space-x-4'
+                        }, [
+                            React.createElement('div', {
+                                key: 'time',
+                                className: 'text-sm text-gray-300'
+                            }, currentTime.toLocaleTimeString()),
+                            React.createElement('div', {
+                                key: 'status-indicator',
+                                className: 'flex items-center space-x-2'
+                            }, [
+                                React.createElement('div', {
+                                    key: 'dot',
+                                    className: 'w-2 h-2 bg-green-500 rounded-full'
+                                }),
+                                React.createElement('span', {
+                                    key: 'text',
+                                    className: 'text-sm text-green-500'
+                                }, 'System Online')
+                            ])
+                        ])
+                    ])
+                ]),
+
+                // Interactive Stats Bar
+                React.createElement('div', {
+                    key: 'stats',
+                    className: 'bg-gray-900 px-6 py-3 border-b border-gray-800'
+                }, [
+                    React.createElement('div', {
+                        key: 'stats-grid',
+                        className: 'grid grid-cols-4 gap-6'
+                    }, [
+                        React.createElement('div', {
+                            key: 'cameras',
+                            className: 'flex items-center space-x-2 p-3 rounded-lg bg-green-600/10 border border-green-600/20 cursor-pointer hover:bg-green-600/20 transition-colors',
+                            onClick: () => handleStatsClick('cameras')
+                        }, [
+                            React.createElement(Icon, { key: 'icon', name: 'camera' }),
+                            React.createElement('div', { key: 'content', className: 'flex flex-col' }, [
+                                React.createElement('span', { key: 'number', className: 'text-lg font-semibold text-green-400' }, stats.cameras),
+                                React.createElement('span', { key: 'label', className: 'text-xs text-gray-400' }, 'Cameras'),
+                                React.createElement('span', { key: 'click', className: 'text-xs text-green-400 mt-1' }, 'Click to view')
+                            ])
+                        ]),
+                        React.createElement('div', {
+                            key: 'customers',
+                            className: 'flex items-center space-x-2 p-3 rounded-lg bg-blue-600/10 border border-blue-600/20 cursor-pointer hover:bg-blue-600/20 transition-colors',
+                            onClick: () => handleStatsClick('customers')
+                        }, [
+                            React.createElement(Icon, { key: 'icon', name: 'users' }),
+                            React.createElement('div', { key: 'content', className: 'flex flex-col' }, [
+                                React.createElement('span', { key: 'number', className: 'text-lg font-semibold text-blue-400' }, stats.customers),
+                                React.createElement('span', { key: 'label', className: 'text-xs text-gray-400' }, 'Customers'),
+                                React.createElement('span', { key: 'click', className: 'text-xs text-blue-400 mt-1' }, 'Click to view')
+                            ])
+                        ]),
+                        React.createElement('div', {
+                            key: 'carts',
+                            className: 'flex items-center space-x-2 p-3 rounded-lg bg-yellow-600/10 border border-yellow-600/20 cursor-pointer hover:bg-yellow-600/20 transition-colors',
+                            onClick: () => handleStatsClick('carts')
+                        }, [
+                            React.createElement(Icon, { key: 'icon', name: 'shopping' }),
+                            React.createElement('div', { key: 'content', className: 'flex flex-col' }, [
+                                React.createElement('span', { key: 'number', className: 'text-lg font-semibold text-yellow-400' }, stats.activeCarts),
+                                React.createElement('span', { key: 'label', className: 'text-xs text-gray-400' }, 'Active Carts'),
+                                React.createElement('span', { key: 'click', className: 'text-xs text-yellow-400 mt-1' }, 'Click to view')
+                            ])
+                        ]),
+                        React.createElement('div', {
+                            key: 'billing',
+                            className: 'flex items-center space-x-2 p-3 rounded-lg bg-red-600/10 border border-red-600/20 cursor-pointer hover:bg-red-600/20 transition-colors',
+                            onClick: () => handleStatsClick('billing')
+                        }, [
+                            React.createElement(Icon, { key: 'icon', name: 'credit' }),
+                            React.createElement('div', { key: 'content', className: 'flex flex-col' }, [
+                                React.createElement('span', { key: 'number', className: 'text-lg font-semibold text-red-400' }, stats.billing),
+                                React.createElement('span', { key: 'label', className: 'text-xs text-gray-400' }, 'Billing'),
+                                React.createElement('span', { key: 'click', className: 'text-xs text-red-400 mt-1' }, 'Click to view')
+                            ])
+                        ])
+                    ])
+                ]),
+
+                // Main Content
+                React.createElement('main', {
+                    key: 'main',
+                    className: 'flex-1 p-6'
+                }, [
+                    React.createElement(Tabs, {
+                        key: 'tabs',
+                        defaultValue: 'entrance',
+                        onValueChange: setActiveZone
+                    }, [
+                        React.createElement(TabsList, {
+                            key: 'tabs-list',
+                            isList: true,
+                            className: 'grid grid-cols-6 bg-gray-800'
+                        }, zones.map(zone =>
+                            React.createElement(TabsTrigger, {
+                                key: zone.id,
+                                value: zone.id
+                            }, [
+                                React.createElement(Icon, {
+                                    key: 'icon',
+                                    name: zone.icon,
+                                    className: 'w-4 h-4 mr-2'
+                                }),
+                                React.createElement('span', { key: 'text' }, zone.name)
+                            ])
+                        )),
+                        
+                        // Tab Contents
+                        React.createElement(TabsContent, {
+                            key: 'entrance-content',
+                            value: 'entrance',
+                            isContent: true
+                        }, [
+                            React.createElement(Card, { key: 'card' }, [
+                                React.createElement(CardHeader, { key: 'header' }, [
+                                    React.createElement(CardTitle, { key: 'title' }, [
+                                        React.createElement(Icon, { key: 'icon', name: 'camera', className: 'w-5 h-5 mr-2 inline' }),
+                                        'Entrance Zone - Face Recognition'
+                                    ])
+                                ]),
+                                React.createElement(CardContent, { key: 'content' }, [
+                                    React.createElement(CameraFeed, {
+                                        key: 'camera-feed',
+                                        title: 'Entrance Camera - Live Feed',
+                                        purpose: 'Face Recognition Active',
+                                        showDetection: true
+                                    }),
+                                    React.createElement('div', {
+                                        key: 'controls',
+                                        className: 'space-y-4'
+                                    }, [
+                                        React.createElement(Input, {
+                                            key: 'input',
+                                            placeholder: 'Enter customer name for registration',
+                                            className: 'w-full',
+                                            value: customerName,
+                                            onChange: (e) => setCustomerName(e.target.value)
+                                        }),
+                                        React.createElement('div', {
+                                            key: 'buttons',
+                                            className: 'space-y-2'
+                                        }, [
+                                            React.createElement(Button, {
+                                                key: 'detect-button',
+                                                className: 'w-full',
+                                                onClick: () => {
+                                                    const videos = document.querySelectorAll('video');
+                                                    if (videos[0] && videos[0].readyState === 4) {
+                                                        detectFaces(videos[0]);
+                                                    }
+                                                },
+                                                disabled: isDetecting
+                                            }, isDetecting ? 'Detecting...' : '🔍 Detect Face Now'),
+                                            React.createElement(Button, {
+                                                key: 'register-button',
+                                                className: 'w-full',
+                                                onClick: registerCustomer,
+                                                disabled: !customerName.trim(),
+                                                variant: 'outline'
+                                            }, '📝 Register New Customer')
+                                        ])
+                                    ])
+                                ])
+                            ])
+                        ]),
+
+                        React.createElement(TabsContent, {
+                            key: 'shopping-content',
+                            value: 'shopping',
+                            isContent: true
+                        }, [
+                            React.createElement(Card, { key: 'card' }, [
+                                React.createElement(CardHeader, { key: 'header' }, [
+                                    React.createElement(CardTitle, { key: 'title' }, [
+                                        React.createElement(Icon, { key: 'icon', name: 'shopping', className: 'w-5 h-5 mr-2 inline' }),
+                                        'Shopping Zone - 4 Camera Grid'
+                                    ])
+                                ]),
+                                React.createElement(CardContent, { key: 'content' }, [
+                                    React.createElement('div', {
+                                        key: 'grid',
+                                        className: 'grid grid-cols-2 gap-4'
+                                    }, Array.from({ length: 4 }, (_, i) =>
+                                        React.createElement(CameraFeed, {
+                                            key: `camera-${i}`,
+                                            title: `Shopping Camera ${i + 1}`,
+                                            purpose: 'Item Tracking',
+                                            cameraIndex: i
+                                        })
+                                    ))
+                                ])
+                            ])
+                        ]),
+
+                        React.createElement(TabsContent, {
+                            key: 'billing-content',
+                            value: 'billing',
+                            isContent: true
+                        }, [
+                            React.createElement(Card, { key: 'card' }, [
+                                React.createElement(CardHeader, { key: 'header' }, [
+                                    React.createElement(CardTitle, { key: 'title' }, [
+                                        React.createElement(Icon, { key: 'icon', name: 'credit', className: 'w-5 h-5 mr-2 inline' }),
+                                        'Billing Zone - Checkout System'
+                                    ])
+                                ]),
+                                React.createElement(CardContent, { key: 'content' }, [
+                                    React.createElement('div', {
+                                        key: 'layout',
+                                        className: 'grid grid-cols-2 gap-6'
+                                    }, [
+                                        React.createElement(CameraFeed, {
+                                            key: 'face-cam',
+                                            title: 'Face Recognition Camera',
+                                            purpose: 'Customer Identification'
+                                        }),
+                                        React.createElement(CameraFeed, {
+                                            key: 'scan-cam',
+                                            title: 'Item Detection Camera',
+                                            purpose: 'Item Scanning & Checkout'
+                                        })
+                                    ]),
+                                    React.createElement('div', {
+                                        key: 'controls',
+                                        className: 'mt-6 space-y-4'
+                                    }, [
+                                        React.createElement(Button, {
+                                            key: 'scan',
+                                            className: 'w-full'
+                                        }, [
+                                            React.createElement(Icon, { key: 'icon', name: 'eye', className: 'w-4 h-4 mr-2 inline' }),
+                                            'Start Item Scan'
+                                        ]),
+                                        React.createElement(Button, {
+                                            key: 'generate',
+                                            variant: 'outline',
+                                            className: 'w-full'
+                                        }, [
+                                            React.createElement(Icon, { key: 'icon', name: 'receipt', className: 'w-4 h-4 mr-2 inline' }),
+                                            'Generate Bill'
+                                        ])
+                                    ])
+                                ])
+                            ])
+                        ]),
+
+                        React.createElement(TabsContent, {
+                            key: 'carts-content',
+                            value: 'carts',
+                            isContent: true
+                        }, [
+                            React.createElement(Card, { key: 'card' }, [
+                                React.createElement(CardHeader, { key: 'header' }, [
+                                    React.createElement(CardTitle, { key: 'title' }, [
+                                        React.createElement(Icon, { key: 'icon', name: 'shopping', className: 'w-5 h-5 mr-2 inline' }),
+                                        'Active Shopping Carts'
+                                    ])
+                                ]),
+                                React.createElement(CardContent, { key: 'content' }, [
+                                    React.createElement('div', {
+                                        key: 'empty',
+                                        className: 'text-center py-8'
+                                    }, [
+                                        React.createElement('div', {
+                                            key: 'icon',
+                                            className: 'text-6xl mb-4'
+                                        }, '🛒'),
+                                        React.createElement('p', {
+                                            key: 'text',
+                                            className: 'text-gray-400'
+                                        }, 'No active shopping carts')
+                                    ])
+                                ])
+                            ])
+                        ]),
+
+                        React.createElement(TabsContent, {
+                            key: 'bills-content',
+                            value: 'bills',
+                            isContent: true
+                        }, [
+                            React.createElement(Card, { key: 'card' }, [
+                                React.createElement(CardHeader, { key: 'header' }, [
+                                    React.createElement(CardTitle, { key: 'title' }, [
+                                        React.createElement(Icon, { key: 'icon', name: 'receipt', className: 'w-5 h-5 mr-2 inline' }),
+                                        'Transaction History'
+                                    ])
+                                ]),
+                                React.createElement(CardContent, { key: 'content' }, [
+                                    React.createElement('div', {
+                                        key: 'empty',
+                                        className: 'text-center py-8'
+                                    }, [
+                                        React.createElement('div', {
+                                            key: 'icon',
+                                            className: 'text-6xl mb-4'
+                                        }, '📋'),
+                                        React.createElement('p', {
+                                            key: 'text',
+                                            className: 'text-gray-400'
+                                        }, 'No transactions found')
+                                    ])
+                                ])
+                            ])
+                        ]),
+
+                        React.createElement(TabsContent, {
+                            key: 'monitoring-content',
+                            value: 'monitoring',
+                            isContent: true
+                        }, [
+                            React.createElement(Card, { key: 'card' }, [
+                                React.createElement(CardHeader, { key: 'header' }, [
+                                    React.createElement(CardTitle, { key: 'title' }, [
+                                        React.createElement(Icon, { key: 'icon', name: 'monitor', className: 'w-5 h-5 mr-2 inline' }),
+                                        'System Monitoring'
+                                    ])
+                                ]),
+                                React.createElement(CardContent, { key: 'content' }, [
+                                    React.createElement('div', {
+                                        key: 'stats',
+                                        className: 'grid grid-cols-2 gap-4'
+                                    }, [
+                                        React.createElement('div', {
+                                            key: 'cpu',
+                                            className: 'bg-gray-900 rounded-lg p-4'
+                                        }, [
+                                            React.createElement('div', {
+                                                key: 'label',
+                                                className: 'text-sm text-gray-400 mb-1'
+                                            }, 'CPU Usage'),
+                                            React.createElement('div', {
+                                                key: 'value',
+                                                className: 'text-2xl font-bold text-green-400'
+                                            }, '45%')
+                                        ]),
+                                        React.createElement('div', {
+                                            key: 'memory',
+                                            className: 'bg-gray-900 rounded-lg p-4'
+                                        }, [
+                                            React.createElement('div', {
+                                                key: 'label',
+                                                className: 'text-sm text-gray-400 mb-1'
+                                            }, 'Memory Usage'),
+                                            React.createElement('div', {
+                                                key: 'value',
+                                                className: 'text-2xl font-bold text-green-400'
+                                            }, '62%')
+                                        ])
+                                    ])
+                                ])
+                            ])
+                        ])
+                    ])
+                ]),
+
+                // Modal
+                showModal && modalData ? React.createElement('div', {
+                    key: 'modal-overlay',
+                    className: 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50',
+                    onClick: () => setShowModal(false)
+                }, [
+                    React.createElement('div', {
+                        key: 'modal-content',
+                        className: 'bg-gray-800 border border-gray-700 rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[80vh] overflow-hidden',
+                        onClick: (e) => e.stopPropagation()
+                    }, [
+                        React.createElement('div', {
+                            key: 'modal-header',
+                            className: 'flex items-center justify-between p-4 border-b border-gray-700'
+                        }, [
+                            React.createElement('div', { key: 'title-section' }, [
+                                React.createElement('h3', { key: 'title', className: 'text-lg font-semibold text-white' }, modalData.title),
+                                React.createElement('p', { key: 'desc', className: 'text-sm text-gray-400' }, modalData.description)
+                            ]),
+                            React.createElement('button', {
+                                key: 'close',
+                                onClick: () => setShowModal(false),
+                                className: 'text-gray-400 hover:text-white transition-colors text-xl'
+                            }, '×')
+                        ]),
+                        React.createElement('div', {
+                            key: 'modal-body',
+                            className: 'p-4 overflow-y-auto max-h-96'
+                        }, [
+                            modalData.type === 'cameras' ? React.createElement('div', {
+                                key: 'cameras-list',
+                                className: 'space-y-3'
+                            }, modalData.data.map((camera) =>
+                                React.createElement('div', {
+                                    key: camera.id,
+                                    className: 'flex items-center justify-between p-3 bg-gray-700 rounded-lg'
+                                }, [
+                                    React.createElement('div', { key: 'info' }, [
+                                        React.createElement('div', { key: 'name', className: 'font-medium text-white' }, camera.name),
+                                        React.createElement('div', { key: 'location', className: 'text-sm text-gray-400' }, camera.location)
+                                    ]),
+                                    React.createElement('div', {
+                                        key: 'status',
+                                        className: 'flex items-center space-x-2'
+                                    }, [
+                                        React.createElement('div', { key: 'dot', className: 'w-2 h-2 bg-green-500 rounded-full' }),
+                                        React.createElement('span', { key: 'text', className: 'text-green-500 text-sm' }, camera.status)
+                                    ])
+                                ])
+                            )) : modalData.data.length === 0 ? React.createElement('div', {
+                                key: 'empty',
+                                className: 'text-center py-8'
+                            }, [
+                                React.createElement('div', { key: 'icon', className: 'text-4xl mb-4' }, 
+                                    modalData.type === 'customers' ? '👥' : modalData.type === 'carts' ? '🛒' : '💳'),
+                                React.createElement('div', { key: 'text', className: 'text-gray-400' }, 
+                                    `No ${modalData.type === 'customers' ? 'customers currently in store' : 
+                                          modalData.type === 'carts' ? 'active shopping carts' : 
+                                          'customers at billing counter'}`)
+                            ]) : React.createElement('div', {
+                                key: 'data-list',
+                                className: 'space-y-3'
+                            }, modalData.data.map((item, index) =>
+                                React.createElement('div', {
+                                    key: index,
+                                    className: 'flex items-center justify-between p-3 bg-gray-700 rounded-lg'
+                                }, [
+                                    React.createElement('div', { key: 'info' }, [
+                                        React.createElement('div', { key: 'name', className: 'font-medium text-white' }, 
+                                            item.person_name || item.customer_name || `Customer ${item.person_id || item.id}`),
+                                        React.createElement('div', { key: 'id', className: 'text-sm text-gray-400' }, 
+                                            `ID: ${item.person_id || item.id}`),
+                                        modalData.type === 'customers' && item.session_start ? React.createElement('div', { key: 'session', className: 'text-xs text-gray-500' }, 
+                                            `Shopping since: ${new Date(item.session_start).toLocaleTimeString()}`) : null
+                                    ]),
+                                    React.createElement('div', { key: 'detail', className: 'text-right' }, [
+                                        modalData.type === 'customers' && item.net_items !== undefined ? [
+                                            React.createElement('div', { key: 'items', className: 'font-medium text-blue-400' }, 
+                                                `${item.net_items} items`),
+                                            React.createElement('div', { key: 'status-label', className: 'text-xs text-gray-400' }, item.status || 'shopping')
+                                        ] : modalData.type === 'carts' ? [
+                                            React.createElement('div', { key: 'items', className: 'font-medium text-yellow-400' }, 
+                                                `${item.items?.total_items || 0} items`),
+                                            React.createElement('div', { key: 'cart-label', className: 'text-xs text-gray-400' }, 'in cart')
+                                        ] : modalData.type === 'billing' ? [
+                                            React.createElement('div', { key: 'amount', className: 'font-medium text-red-400' }, 
+                                                `$${item.total_amount?.toFixed(2) || '0.00'}`),
+                                            React.createElement('div', { key: 'status', className: 'text-xs text-gray-400' }, item.status || 'processing')
+                                        ] : React.createElement('div', { key: 'status', className: 'text-sm text-blue-400' }, 'Present')
+                                    ])
+                                ])
+                            ))
+                        ]),
+                        React.createElement('div', {
+                            key: 'modal-footer',
+                            className: 'flex justify-end p-4 border-t border-gray-700'
+                        }, [
+                            React.createElement('button', {
+                                key: 'close-btn',
+                                onClick: () => setShowModal(false),
+                                className: 'px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-colors'
+                            }, 'Close')
+                        ])
+                    ])
+                ]) : null
+            ]);
+        };
+
+        // Start the app
+        const root = createRoot(document.getElementById('root'));
+        root.render(React.createElement(App));
+    </script>
+</body>
+</html>

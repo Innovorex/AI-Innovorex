@@ -1,0 +1,115 @@
+{
+  "camera_setup": {
+    "entrance": {
+      "camera_id": 0,
+      "rtsp_url": "rtsp://admin:password@YOUR_ENTRANCE_CAM_IP:554/stream1",
+      "http_url": "http://YOUR_ENTRANCE_CAM_IP/mjpeg.cgi",
+      "usb_index": 0,
+      "resolution": [1920, 1080],
+      "fps": 30,
+      "purpose": "face_recognition",
+      "location": "entrance_door",
+      "enabled": false,
+      "connection_type": "rtsp"
+    },
+    "shopping": {
+      "camera_1": {
+        "camera_id": 1,
+        "rtsp_url": "rtsp://admin:password@YOUR_SHOPPING_CAM_IP:554/stream1",
+        "http_url": "http://YOUR_SHOPPING_CAM_IP/mjpeg.cgi",
+        "usb_index": 1,
+        "resolution": [1920, 1080],
+        "fps": 25,
+        "purpose": "item_tracking",
+        "location": "shopping_area_1",
+        "enabled": false,
+        "connection_type": "rtsp"
+      },
+      "camera_2": {
+        "camera_id": 2,
+        "rtsp_url": "rtsp://admin:password@192.168.1.103:554/stream1",
+        "http_url": "http://192.168.1.103/mjpeg.cgi",
+        "usb_index": 2,
+        "resolution": [1920, 1080],
+        "fps": 25,
+        "purpose": "item_tracking",
+        "location": "shopping_area_2",
+        "enabled": false,
+        "connection_type": "rtsp"
+      },
+      "camera_3": {
+        "camera_id": 3,
+        "rtsp_url": "rtsp://admin:password@192.168.1.104:554/stream1",
+        "http_url": "http://192.168.1.104/mjpeg.cgi",
+        "usb_index": 3,
+        "resolution": [1920, 1080],
+        "fps": 25,
+        "purpose": "item_tracking",
+        "location": "shopping_area_3",
+        "enabled": false,
+        "connection_type": "rtsp"
+      },
+      "camera_4": {
+        "camera_id": 4,
+        "rtsp_url": "rtsp://admin:password@192.168.1.105:554/stream1",
+        "http_url": "http://192.168.1.105/mjpeg.cgi",
+        "usb_index": 4,
+        "resolution": [1920, 1080],
+        "fps": 25,
+        "purpose": "item_tracking",
+        "location": "shopping_area_4",
+        "enabled": false,
+        "connection_type": "rtsp"
+      }
+    },
+    "billing": {
+      "face_camera": {
+        "camera_id": 5,
+        "rtsp_url": "rtsp://admin:password@YOUR_BILLING_FACE_CAM_IP:554/stream1",
+        "http_url": "http://YOUR_BILLING_FACE_CAM_IP/mjpeg.cgi",
+        "usb_index": 5,
+        "resolution": [1920, 1080],
+        "fps": 30,
+        "purpose": "face_recognition",
+        "location": "billing_counter_face",
+        "enabled": false,
+        "connection_type": "rtsp"
+      },
+      "item_camera": {
+        "camera_id": 6,
+        "rtsp_url": "rtsp://admin:password@YOUR_BILLING_ITEM_CAM_IP:554/stream1",
+        "http_url": "http://YOUR_BILLING_ITEM_CAM_IP/mjpeg.cgi",
+        "usb_index": 6,
+        "resolution": [1920, 1080],
+        "fps": 25,
+        "purpose": "item_scanning",
+        "location": "billing_counter_items",
+        "enabled": false,
+        "connection_type": "rtsp"
+      }
+    }
+  },
+  "setup_instructions": {
+    "ip_camera_setup": [
+      "1. Find your camera IP address from router/DHCP settings",
+      "2. Replace YOUR_*_CAM_IP with actual IP addresses",
+      "3. Replace admin:password with camera credentials",
+      "4. Set enabled: true for cameras you want to use",
+      "5. Test connection with: python3 camera_setup.py"
+    ],
+    "usb_camera_troubleshooting": [
+      "1. Check USB connection: lsusb",
+      "2. Check video devices: ls /dev/video*",
+      "3. Fix permissions: sudo chmod 666 /dev/video*",
+      "4. Install drivers: sudo apt install v4l-utils",
+      "5. Test with: python3 quick_camera_test.py"
+    ],
+    "common_rtsp_formats": {
+      "hikvision": "rtsp://admin:password@IP:554/Streaming/Channels/101",
+      "dahua": "rtsp://admin:password@IP:554/cam/realmonitor?channel=1&subtype=0",
+      "axis": "rtsp://root:pass@IP/axis-media/media.amp",
+      "generic": "rtsp://username:password@IP:554/stream1",
+      "onvif": "rtsp://username:password@IP:554/onvif1"
+    }
+  }
+}

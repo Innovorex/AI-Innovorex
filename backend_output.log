@@ -1,0 +1,42 @@
+INFO:     Started server process [41538]
+INFO:     Waiting for application startup.
+/home/ai_surveillance/.local/lib/python3.10/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+[ WARN:0@3.689] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video0): can't open camera by index
+[ERROR:0@3.689] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.689] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video1): can't open camera by index
+[ERROR:0@3.689] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.689] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video2): can't open camera by index
+[ERROR:0@3.689] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.689] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video3): can't open camera by index
+[ERROR:0@3.689] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.689] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video4): can't open camera by index
+[ERROR:0@3.689] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.689] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video5): can't open camera by index
+[ERROR:0@3.689] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.689] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video6): can't open camera by index
+[ERROR:0@3.689] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.689] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video7): can't open camera by index
+[ERROR:0@3.689] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.689] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video8): can't open camera by index
+[ERROR:0@3.689] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.689] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video9): can't open camera by index
+[ERROR:0@3.689] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.690] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video1): can't open camera by index
+[ERROR:0@3.690] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+[ WARN:0@3.690] global cap_v4l.cpp:914 open VIDEOIO(V4L2:/dev/video2): can't open camera by index
+[ERROR:0@3.690] global obsensor_uvc_stream_channel.cpp:163 getStreamChannelGroup Camera index out of range
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+Database initialized at: /home/retail_ai/Retail_Ai/retail_tracking_system/retail_tracking.db
+Loading action model from pickle: action_model.pkl
+✅ Action recognition model loaded from pickle: action_model.pkl
+Initializing Web Retail System...
+No camera found - using demo mode
+✅ Web Retail System initialized
+✅ Processing started
+🎥 Initializing billing camera system...
+⚠️ Billing face camera not available - using primary camera
+⚠️ Billing scan camera not available - using primary camera
+⚠️ Billing cameras not available - can be started manually
+INFO:     127.0.0.1:46326 - "GET /customers HTTP/1.1" 200 OK

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail AI Tracking System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <span>Retail AI</span>
+            </div>
+            <nav class="nav">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+                <a href="#cameras" class="nav-item" data-section="cameras">
+                    <i class="fas fa-video"></i>
+                    Camera Zones
+                </a>
+                <a href="#customers" class="nav-item" data-section="customers">
+                    <i class="fas fa-users"></i>
+                    Customers
+                </a>
+                <a href="#billing" class="nav-item" data-section="billing">
+                    <i class="fas fa-cash-register"></i>
+                    Billing
+                </a>
+                <a href="#analytics" class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    Analytics
+                </a>
+            </nav>
+            <div class="header-actions">
+                <div class="status-indicator">
+                    <span class="status-dot" id="systemStatus"></span>
+                    <span id="systemStatusText">Connecting...</span>
+                </div>
+                <button class="btn-icon" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h1>Dashboard</h1>
+                <div class="section-actions">
+                    <button class="btn btn-primary" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon customers">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalCustomers">0</div>
+                        <div class="stat-label">Active Customers</div>
+                        <div class="stat-change positive">+12% from yesterday</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon sales">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalSales">$0</div>
+                        <div class="stat-label">Today's Sales</div>
+                        <div class="stat-change positive">+8% from yesterday</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon items">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalItems">0</div>
+                        <div class="stat-label">Items Tracked</div>
+                        <div class="stat-change neutral">No change</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon cameras">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="activeCameras">0/0</div>
+                        <div class="stat-label">Active Cameras</div>
+                        <div class="stat-change positive">All systems operational</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Activity Feed -->
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Live Activity Feed</h3>
+                        <button class="btn-text" id="clearActivityBtn">Clear</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="activity-feed" id="activityFeed">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <div class="activity-content">
+                                    <div class="activity-text">System started successfully</div>
+                                    <div class="activity-time">Just now</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Zone Status</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="zone-status-grid">
+                            <div class="zone-status entrance">
+                                <div class="zone-icon">
+                                    <i class="fas fa-door-open"></i>
+                                </div>
+                                <div class="zone-info">
+                                    <div class="zone-name">Entrance</div>
+                                    <div class="zone-status-text">1 Camera Active</div>
+                                    <div class="zone-count">0 Customers</div>
+                                </div>
+                            </div>
+                            <div class="zone-status shopping">
+                                <div class="zone-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="zone-info">
+                                    <div class="zone-name">Shopping</div>
+                                    <div class="zone-status-text">4 CCTV Active</div>
+                                    <div class="zone-count">0 Customers</div>
+                                </div>
+                            </div>
+                            <div class="zone-status billing">
+                                <div class="zone-icon">
+                                    <i class="fas fa-cash-register"></i>
+                                </div>
+                                <div class="zone-info">
+                                    <div class="zone-name">Billing</div>
+                                    <div class="zone-status-text">2 Cameras Active</div>
+                                    <div class="zone-count">0 Customers</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Camera Zones Section -->
+        <section id="cameras" class="section">
+            <div class="section-header">
+                <h1>Camera Zones</h1>
+                <div class="zone-tabs">
+                    <button class="zone-tab active" data-zone="entrance">
+                        <i class="fas fa-door-open"></i>
+                        Entrance
+                    </button>
+                    <button class="zone-tab" data-zone="shopping">
+                        <i class="fas fa-shopping-cart"></i>
+                        Shopping
+                    </button>
+                    <button class="zone-tab" data-zone="billing">
+                        <i class="fas fa-cash-register"></i>
+                        Billing
+                    </button>
+                </div>
+            </div>
+
+            <!-- Entrance Zone -->
+            <div class="zone-content entrance-zone active" id="entranceZone">
+                <div class="zone-header">
+                    <h3>Entrance Zone - Customer Registration</h3>
+                    <div class="zone-actions">
+                        <button class="btn btn-primary" id="registerCustomerBtn">
+                            <i class="fas fa-user-plus"></i>
+                            Register Customer
+                        </button>
+                    </div>
+                </div>
+                <div class="camera-grid single">
+                    <div class="camera-feed">
+                        <div class="camera-header">
+                            <span class="camera-title">Entrance Camera</span>
+                            <div class="camera-status online">
+                                <span class="status-dot"></span>
+                                Online
+                            </div>
+                        </div>
+                        <div class="camera-video">
+                            <img id="entranceCameraFeed" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQwIiBoZWlnaHQ9IjQ4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkVudHJhbmNlIENhbWVyYSBGZWVkPC90ZXh0Pjwvc3ZnPg==" alt="Entrance Camera Feed">
+                            <div class="camera-overlay">
+                                <div class="detection-info">
+                                    <div class="detection-count">
+                                        <i class="fas fa-user"></i>
+                                        <span id="entrancePersonCount">0</span> Persons Detected
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shopping Zone -->
+            <div class="zone-content shopping-zone" id="shoppingZone">
+                <div class="zone-header">
+                    <h3>Shopping Zone - CCTV Monitoring</h3>
+                    <div class="zone-actions">
+                        <select id="cameraLayout">
+                            <option value="grid">Grid View</option>
+                            <option value="single">Single View</option>
+                            <option value="split">Split View</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="camera-grid grid" id="shoppingCameraGrid">
+                    <div class="camera-feed">
+                        <div class="camera-header">
+                            <span class="camera-title">CCTV Camera 1</span>
+                            <div class="camera-status online">
+                                <span class="status-dot"></span>
+                                Online
+                            </div>
+                        </div>
+                        <div class="camera-video">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkNDVFYgQ2FtZXJhIDE8L3RleHQ+PC9zdmc+" alt="CCTV Camera 1">
+                        </div>
+                    </div>
+                    <div class="camera-feed">
+                        <div class="camera-header">
+                            <span class="camera-title">CCTV Camera 2</span>
+                            <div class="camera-status online">
+                                <span class="status-dot"></span>
+                                Online
+                            </div>
+                        </div>
+                        <div class="camera-video">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkNDVFYgQ2FtZXJhIDI8L3RleHQ+PC9zdmc+" alt="CCTV Camera 2">
+                        </div>
+                    </div>
+                    <div class="camera-feed">
+                        <div class="camera-header">
+                            <span class="camera-title">CCTV Camera 3</span>
+                            <div class="camera-status online">
+                                <span class="status-dot"></span>
+                                Online
+                            </div>
+                        </div>
+                        <div class="camera-video">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkNDVFYgQ2FtZXJhIDM8L3RleHQ+PC9zdmc+" alt="CCTV Camera 3">
+                        </div>
+                    </div>
+                    <div class="camera-feed">
+                        <div class="camera-header">
+                            <span class="camera-title">CCTV Camera 4</span>
+                            <div class="camera-status online">
+                                <span class="status-dot"></span>
+                                Online
+                            </div>
+                        </div>
+                        <div class="camera-video">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkNDVFYgQ2FtZXJhIDQ8L3RleHQ+PC9zdmc+" alt="CCTV Camera 4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Zone -->
+            <div class="zone-content billing-zone" id="billingZone">
+                <div class="zone-header">
+                    <h3>Billing Zone - Face Recognition & Item Verification</h3>
+                    <div class="zone-actions">
+                        <button class="btn btn-primary" id="generateBillBtn">
+                            <i class="fas fa-receipt"></i>
+                            Generate Bill
+                        </button>
+                    </div>
+                </div>
+                <div class="camera-grid split">
+                    <div class="camera-feed">
+                        <div class="camera-header">
+                            <span class="camera-title">Face Recognition Camera</span>
+                            <div class="camera-status online">
+                                <span class="status-dot"></span>
+                                Online
+                            </div>
+                        </div>
+                        <div class="camera-video">
+                            <img id="billingFaceCameraFeed" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkZhY2UgUmVjb2duaXRpb248L3RleHQ+PC9zdmc+" alt="Face Recognition Camera">
+                        </div>
+                    </div>
+                    <div class="camera-feed">
+                        <div class="camera-header">
+                            <span class="camera-title">Item Detection Camera</span>
+                            <div class="camera-status online">
+                                <span class="status-dot"></span>
+                                Online
+                            </div>
+                        </div>
+                        <div class="camera-video">
+                            <img id="billingItemCameraFeed" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjI0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjVmNWY1Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzk5OTk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkl0ZW0gRGV0ZWN0aW9uPC90ZXh0Pjwvc3ZnPg==" alt="Item Detection Camera">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customers Section -->
+        <section id="customers" class="section">
+            <div class="section-header">
+                <h1>Customer Management</h1>
+                <div class="section-actions">
+                    <button class="btn btn-primary" id="addCustomerBtn">
+                        <i class="fas fa-user-plus"></i>
+                        Add Customer
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Registered Customers</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search customers..." id="customerSearch">
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="table-container">
+                        <table class="data-table" id="customersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>Items in Cart</th>
+                                    <th>Total Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="6" class="no-data">No customers found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Billing Section -->
+        <section id="billing" class="section">
+            <div class="section-header">
+                <h1>Billing & Payments</h1>
+            </div>
+
+            <div class="billing-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Current Bills</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="bills-list" id="currentBillsList">
+                            <div class="no-data">No active bills</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Payment Processing</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="payment-form" id="paymentForm">
+                            <div class="form-group">
+                                <label for="billSelect">Select Bill</label>
+                                <select id="billSelect">
+                                    <option value="">No bills available</option>
+                                </select>
+                            </div>
+                            <div class="payment-summary" id="paymentSummary">
+                                <div class="summary-item">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">$0.00</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span>Tax (8%):</span>
+                                    <span id="tax">$0.00</span>
+                                </div>
+                                <div class="summary-item total">
+                                    <span>Total:</span>
+                                    <span id="total">$0.00</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-success btn-full" id="processPaymentBtn" disabled>
+                                <i class="fas fa-credit-card"></i>
+                                Process Payment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="section">
+            <div class="section-header">
+                <h1>Analytics</h1>
+                <div class="section-actions">
+                    <select id="analyticsTimeframe">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Sales Overview</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Sales chart will be displayed here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Popular Items</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="popular-items">
+                            <div class="item-rank">
+                                <span class="rank">1</span>
+                                <span class="item">Bottle</span>
+                                <span class="count">24 sold</span>
+                            </div>
+                            <div class="item-rank">
+                                <span class="rank">2</span>
+                                <span class="item">Apple</span>
+                                <span class="count">18 sold</span>
+                            </div>
+                            <div class="item-rank">
+                                <span class="rank">3</span>
+                                <span class="item">Cup</span>
+                                <span class="count">15 sold</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="customerRegistrationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Register New Customer</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="customerRegistrationForm">
+                    <div class="form-group">
+                        <label for="customerName">Customer Name</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email (Optional)</label>
+                        <input type="email" id="customerEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone (Optional)</label>
+                        <input type="tel" id="customerPhone">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelRegistrationBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
